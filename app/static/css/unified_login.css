@@ -308,7 +308,7 @@
 
 /* Add subtitle below logo text via CSS */
 .login-logo::after {
-    content: 'Welcome to CarePoint AI';
+    content: 'SUSI SCAN Diagnostic Management';
     display: block;
     font-size: 13px;
     color: var(--text-muted);

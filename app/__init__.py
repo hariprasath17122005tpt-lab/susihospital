@@ -1207,6 +1207,22 @@ def create_app(config_name='development'):
             _settings_cache['expires'] = now + _SETTINGS_TTL
         return dict(system_settings=_settings_cache['data'])
 
+    @app.context_processor
+    def inject_branding():
+        """Expose the centre identity consistently to every template."""
+        return dict(branding={
+            'name': app.config.get('SUSI_SCAN_NAME', 'SUSI SCAN'),
+            'tagline': app.config.get('SUSI_SCAN_TAGLINE', 'Advanced Diagnostic & Imaging Management Platform'),
+            'location': app.config.get('SUSI_SCAN_LOCATION', 'Durai Nagar, Tirupattur, Tamil Nadu, India'),
+            'address': app.config.get('SUSI_SCAN_ADDRESS', '[OFFICIAL ADDRESS]'),
+            'phone': app.config.get('SUSI_SCAN_PHONE', '[OFFICIAL PHONE NUMBER]'),
+            'whatsapp': app.config.get('SUSI_SCAN_WHATSAPP', '[OFFICIAL WHATSAPP NUMBER]'),
+            'email': app.config.get('SUSI_SCAN_EMAIL', '[OFFICIAL EMAIL]'),
+            'website': app.config.get('SUSI_SCAN_WEBSITE', '[OFFICIAL WEBSITE]'),
+            'working_hours': app.config.get('SUSI_SCAN_WORKING_HOURS', '[OFFICIAL WORKING HOURS]'),
+            'maps_url': app.config.get('SUSI_SCAN_GOOGLE_MAPS_URL', ''),
+        })
+
     def has_endpoint(endpoint_name):
         return endpoint_name in app.view_functions
 
@@ -1457,6 +1473,29 @@ def create_app(config_name='development'):
         })
         items = nav_items.get(role, [])
 
+        # Keep the primary experience focused on diagnostic-centre work while
+        # leaving legacy hospital routes available to direct links and APIs.
+        hidden_labels = {
+            'IP Patients', 'IP Admission', 'IP & Billing', 'Inpatient',
+            'OT Management', 'OT Schedule', 'Operation Theatre',
+            'Emergency', 'Insurance/TPA', 'Bed Management', 'Duty Roster',
+            'Telemedicine', 'Nurse Notes', 'Nursing', 'IP Medications',
+            'IP Med Requests', 'Hospital Modules', 'Advanced',
+        }
+        filtered_items = []
+        pending_section = None
+        for item in items:
+            if item.get('section'):
+                pending_section = item
+                continue
+            if item.get('label') in hidden_labels:
+                continue
+            if pending_section:
+                filtered_items.append(pending_section)
+                pending_section = None
+            filtered_items.append(item)
+        items = filtered_items
+
         return dict(sidebar_config=config, sidebar_nav=items)
 
     # Register blueprints
@@ -1622,7 +1661,7 @@ def create_app(config_name='development'):
         except Exception:
             db.session.rollback()
             try:
-                db.session.execute(text("ALTER TABLE system_settings ADD COLUMN `whatsapp_number` VARCHAR(20) DEFAULT '919443966329'"))
+                db.session.execute(text("ALTER TABLE system_settings ADD COLUMN `whatsapp_number` VARCHAR(80) DEFAULT ''"))
                 db.session.commit()
             except Exception:
                 db.session.rollback()
@@ -1634,10 +1673,10 @@ def create_app(config_name='development'):
         from app.models.models import Hospital
         if not Hospital.query.first():
             default_hospital = Hospital(
-                name="CarePoint Hospital",
-                domain_prefix="carepoint",
-                contact_email="admin@carepoint.com",
-                address="123 Healthcare Avenue, Medical City"
+                name=app.config.get('SUSI_SCAN_NAME', 'SUSI SCAN'),
+                domain_prefix="susi-scan",
+                contact_email=app.config.get('SUSI_SCAN_EMAIL', '[OFFICIAL EMAIL]'),
+                address=app.config.get('SUSI_SCAN_ADDRESS', '[OFFICIAL ADDRESS]')
             )
             db.session.add(default_hospital)
             try:

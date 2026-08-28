@@ -19,14 +19,14 @@ logger = logging.getLogger(__name__)
 
 lab_bp = Blueprint('lab', __name__, url_prefix='/lab')
 
-# Bumped when lab HTML/API changes — visible in X-CarePoint-Lab-UI response header
+# Bumped when lab HTML/API changes — visible in X-SUSI-SCAN-Lab-UI response header
 LAB_UI_BUILD_ID = 'laborder-v2.1'
 
 
 @lab_bp.after_request
 def _lab_cache_headers(response):
     """Prevent stale lab HTML in browsers; expose build id for debugging (DevTools → Network)."""
-    response.headers['X-CarePoint-Lab-UI'] = LAB_UI_BUILD_ID
+    response.headers['X-SUSI-SCAN-Lab-UI'] = LAB_UI_BUILD_ID
     if request.endpoint == 'lab.dashboard':
         response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
         response.headers['Pragma'] = 'no-cache'
@@ -801,7 +801,7 @@ def download_report_pdf(report_id):
     pdf.add_page()
 
     pdf.set_font('Arial', 'B', 16)
-    pdf.cell(0, 10, 'CarePoint Health - Lab Report', ln=True, align='C')
+    pdf.cell(0, 10, f"{current_app.config.get('SUSI_SCAN_NAME', 'SUSI SCAN')} - Lab Report", ln=True, align='C')
     pdf.ln(4)
 
     patient_name = f"{report.patient.first_name} {report.patient.last_name}" if report.patient else '-'

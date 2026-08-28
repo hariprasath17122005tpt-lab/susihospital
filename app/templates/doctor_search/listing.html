@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set hide_navbar = true %}
 {% set hide_footer = true %}
-{% block title %}Find a Doctor - CarePoint Hospital{% endblock %}
+{% block title %}Find a Doctor - SUSI SCAN Hospital{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/world-class.css') }}">
@@ -99,8 +99,8 @@ body{background:var(--bg);color:var(--text);}
 <!-- Top bar -->
 <div class="ds-topbar">
   <div style="max-width:1400px;margin:0 auto;padding:0 40px;display:flex;justify-content:space-between;align-items:center;">
-    <div><i class="fas fa-phone-alt me-1"></i><a href="tel:+919443966329">+91 94439 66329</a></div>
-    <div><i class="fas fa-map-marker-alt me-1"></i> CarePoint Hospital</div>
+    <div><i class="fas fa-phone-alt me-1"></i>{{ branding.phone }}</div>
+    <div><i class="fas fa-map-marker-alt me-1"></i> SUSI SCAN Hospital</div>
   </div>
 </div>
 
@@ -221,7 +221,7 @@ body{background:var(--bg);color:var(--text);}
 
 <!-- Footer -->
 <div class="ds-footer">
-  <p>&copy; 2025 CarePoint AI Healthcare. All rights reserved.</p>
+  <p>&copy; 2025 SUSI SCAN AI Healthcare. All rights reserved.</p>
 </div>
 
 <script>

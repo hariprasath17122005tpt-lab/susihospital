@@ -25,7 +25,7 @@
             this.initSmoothCounters();
             this.initPageTransitions();
             this.initHoloEffect();
-            console.log('%c🚀 CarePoint Pro Engine Loaded', 'color: #818cf8; font-size: 14px; font-weight: bold;');
+            console.log('%cSUSI SCAN interface loaded', 'color: #0f766e; font-size: 14px; font-weight: bold;');
         },
 
         // ═══════════════════════════════════════════════════

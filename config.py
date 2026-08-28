@@ -18,6 +18,19 @@ def _require_env(key: str, fallback: str | None = None) -> str:
 class Config:
     """Base configuration — shared by all environments."""
 
+    # Public identity and contact details. Keep official contact values in the
+    # environment until they are verified by the centre.
+    SUSI_SCAN_NAME = os.getenv('SUSI_SCAN_NAME', 'SUSI SCAN')
+    SUSI_SCAN_TAGLINE = os.getenv('SUSI_SCAN_TAGLINE', 'Advanced Diagnostic & Imaging Management Platform')
+    SUSI_SCAN_LOCATION = os.getenv('SUSI_SCAN_LOCATION', 'Durai Nagar, Tirupattur, Tamil Nadu, India')
+    SUSI_SCAN_ADDRESS = os.getenv('SUSI_SCAN_ADDRESS', '[OFFICIAL ADDRESS]')
+    SUSI_SCAN_PHONE = os.getenv('SUSI_SCAN_PHONE', '[OFFICIAL PHONE NUMBER]')
+    SUSI_SCAN_WHATSAPP = os.getenv('SUSI_SCAN_WHATSAPP', '[OFFICIAL WHATSAPP NUMBER]')
+    SUSI_SCAN_EMAIL = os.getenv('SUSI_SCAN_EMAIL', '[OFFICIAL EMAIL]')
+    SUSI_SCAN_WEBSITE = os.getenv('SUSI_SCAN_WEBSITE', '[OFFICIAL WEBSITE]')
+    SUSI_SCAN_WORKING_HOURS = os.getenv('SUSI_SCAN_WORKING_HOURS', '[OFFICIAL WORKING HOURS]')
+    SUSI_SCAN_GOOGLE_MAPS_URL = os.getenv('SUSI_SCAN_GOOGLE_MAPS_URL', '')
+
     # ✅ FIXED: Use ONE stable secret key (from environment or fallback)
     # This MUST match app.secret_key in __init__.py create_app()
     SECRET_KEY = os.getenv('SECRET_KEY', 'carepoint-hospital-fixed-secret-key-do-not-change-2024')
@@ -29,10 +42,11 @@ class Config:
     DB_PORT     = os.getenv('DB_PORT', '3306')
     DB_NAME     = os.getenv('DB_NAME', 'hospital_db')
 
-    SQLALCHEMY_DATABASE_URI = (
+    SQLALCHEMY_DATABASE_URI = os.getenv(
+        'DATABASE_URL',
         f'mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}'
         '?charset=utf8mb4'
-    )
+    ).replace('mysql://', 'mysql+pymysql://', 1)
 
     # Connection pool tuning:
     #   pool_recycle=280 → recycle before MySQL's default 8-hour wait_timeout

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - CarePoint AI{% endblock %}
+{% block title %}Dashboard - SUSI SCAN AI{% endblock %}
 
 {% set topbar_title = 'Medical Dashboard' %}
 {% set breadcrumb_current = 'Overview' %}
@@ -850,43 +850,6 @@
     }
 })();
 </script>
-
-<!-- ═══ EXTRA FEATURES ROW ═══ -->
-<div style="padding:0 20px 10px;">
-    <h5 style="font-weight:700;margin-bottom:14px;color:var(--cp-text);"><i class="fas fa-th-large me-2"></i>More Features</h5>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;">
-        <a href="{{ url_for('patient.symptom_checker') }}" style="padding:18px;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:14px;text-align:center;text-decoration:none;transition:all .2s;border-left:4px solid #ef4444;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
-            <i class="fas fa-stethoscope" style="font-size:1.5rem;color:#ef4444;display:block;margin-bottom:8px;"></i>
-            <div style="font-weight:700;font-size:.88rem;color:var(--cp-text);">Symptom Checker</div>
-            <div style="font-size:.72rem;color:var(--cp-text-muted);">AI-powered analysis</div>
-        </a>
-        <a href="{{ url_for('patient.image_analysis') }}" style="padding:18px;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:14px;text-align:center;text-decoration:none;transition:all .2s;border-left:4px solid #8b5cf6;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
-            <i class="fas fa-x-ray" style="font-size:1.5rem;color:#8b5cf6;display:block;margin-bottom:8px;"></i>
-            <div style="font-weight:700;font-size:.88rem;color:var(--cp-text);">Image Analysis</div>
-            <div style="font-size:.72rem;color:var(--cp-text-muted);">Upload scans for review</div>
-        </a>
-        <a href="{{ url_for('telemedicine.dashboard') }}" style="padding:18px;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:14px;text-align:center;text-decoration:none;transition:all .2s;border-left:4px solid #06b6d4;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
-            <i class="fas fa-video" style="font-size:1.5rem;color:#06b6d4;display:block;margin-bottom:8px;"></i>
-            <div style="font-weight:700;font-size:.88rem;color:var(--cp-text);">Telemedicine</div>
-            <div style="font-size:.72rem;color:var(--cp-text-muted);">Video consultation</div>
-        </a>
-        <a href="{{ url_for('patient.medication_tracker') }}" style="padding:18px;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:14px;text-align:center;text-decoration:none;transition:all .2s;border-left:4px solid #10b981;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
-            <i class="fas fa-capsules" style="font-size:1.5rem;color:#10b981;display:block;margin-bottom:8px;"></i>
-            <div style="font-weight:700;font-size:.88rem;color:var(--cp-text);">Med Tracker</div>
-            <div style="font-size:.72rem;color:var(--cp-text-muted);">Track adherence</div>
-        </a>
-        <a href="{{ url_for('patient.vaccination_records') }}" style="padding:18px;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:14px;text-align:center;text-decoration:none;transition:all .2s;border-left:4px solid #f59e0b;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
-            <i class="fas fa-syringe" style="font-size:1.5rem;color:#f59e0b;display:block;margin-bottom:8px;"></i>
-            <div style="font-weight:700;font-size:.88rem;color:var(--cp-text);">Vaccinations</div>
-            <div style="font-size:.72rem;color:var(--cp-text-muted);">Immunization records</div>
-        </a>
-        <a href="{{ url_for('feedback_module.submit') }}" style="padding:18px;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:14px;text-align:center;text-decoration:none;transition:all .2s;border-left:4px solid #ec4899;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
-            <i class="fas fa-star" style="font-size:1.5rem;color:#ec4899;display:block;margin-bottom:8px;"></i>
-            <div style="font-weight:700;font-size:.88rem;color:var(--cp-text);">Feedback</div>
-            <div style="font-size:.72rem;color:var(--cp-text-muted);">Rate your experience</div>
-        </a>
-    </div>
-</div>
 
 <!-- ═══ EMERGENCY SOS ═══ -->
 <div style="padding:0 20px 20px;">

@@ -49,7 +49,7 @@
 <div class="sheet">
     <div class="hdr">
         <div class="hdr-left">
-            <h1>{{ admission.doctor.hospital.name if admission.doctor and admission.doctor.hospital else 'CarePoint Hospital' }}</h1>
+            <h1>{{ admission.doctor.hospital.name if admission.doctor and admission.doctor.hospital else 'SUSI SCAN Hospital' }}</h1>
             <div class="sub">Discharge Summary</div>
             <div class="addr">
                 {% if admission.doctor and admission.doctor.hospital and admission.doctor.hospital.address %}{{ admission.doctor.hospital.address }}{% else %}123 Health Avenue, Medical District{% endif %}
@@ -159,7 +159,7 @@
     </div>
 
     <div class="bottom-bar">
-        <strong>{{ admission.doctor.hospital.name if admission.doctor and admission.doctor.hospital else 'CarePoint Hospital' }}</strong><br>
+        <strong>{{ admission.doctor.hospital.name if admission.doctor and admission.doctor.hospital else 'SUSI SCAN Hospital' }}</strong><br>
         {% if admission.doctor and admission.doctor.hospital and admission.doctor.hospital.address %}{{ admission.doctor.hospital.address }}{% else %}123 Health Avenue, Medical District{% endif %}
     </div>
 </div>

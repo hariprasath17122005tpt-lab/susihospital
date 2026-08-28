@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>{% block title %}CarePoint - AI Healthcare Platform{% endblock %}</title>
+    <title>{% block title %}{{ branding.name }} | {{ branding.tagline }}{% endblock %}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description"
-        content="CarePoint AI Healthcare — Modern hospital management platform with AI-powered analytics, appointments, and patient care.">
+        content="{{ branding.name }} — {{ branding.tagline }} in {{ branding.location }}.">
 
     <!-- Prevent flash of wrong theme -->
     <script>
@@ -28,6 +28,8 @@
     <link href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/all.min.css') }}">
+    <!-- SUSI SCAN shared design system -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/susi-system.css') }}">
 
     {% set user_role = (current_user.role.value if (current_user.is_authenticated and current_user.role) else '') %}
     {% set is_dashboard = current_user.is_authenticated and user_role in ['PATIENT', 'DOCTOR', 'HOST',
@@ -528,7 +530,7 @@
 
 {% if is_dashboard %}
 
-<body class="dashboard-body">
+<body class="dashboard-body{% if not is_dashboard %} public-page{% endif %}">
     {% if system_settings and system_settings.emergency_mode %}
     <div class="alert alert-danger text-center fw-bold border-0 rounded-0 mb-0 shadow-sm" role="alert"
         style="z-index: 9999; position: fixed; top: 0; left: 0; right: 0;">
@@ -542,10 +544,12 @@
 
     <div class="app-layout">
         {# ── Unified Sidebar ── #}
+        {% if not hide_sidebar %}
         {% include 'components/sidebar.html' %}
+        {% endif %}
 
         {# ── Main Area ── #}
-        <div class="app-main">
+        <div class="app-main{% if hide_sidebar %} app-main-full{% endif %}">
             {# ── Top Navbar ── #}
             {% include 'components/topbar.html' %}
 
@@ -586,7 +590,7 @@
                                     style="width: 36px; height: 36px; font-size: 1rem; border-radius: 8px;">
                                     <i class="fas fa-heartbeat"></i>
                                 </div>
-                                <span>CarePoint</span>
+                                <span>{{ branding.name }}</span>
                             </a>
                             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#navbarNav">
@@ -600,6 +604,10 @@
                                             href="{{ url_for('main.features') }}">Features</a></li>
                                     <li class="nav-item"><a class="nav-link"
                                             href="{{ url_for('main.about') }}">About</a></li>
+                                        <li class="nav-item"><a class="nav-link"
+                                            href="{{ url_for('doctor_search.listing') }}">Doctors</a></li>
+                                        <li class="nav-item"><a class="nav-link"
+                                            href="{{ url_for('main.contact') }}">Contact</a></li>
                                     <li class="nav-item dropdown ms-lg-3">
                                         <a class="btn btn-outline-secondary px-4 py-2 me-2 dropdown-toggle" href="#"
                                             role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -720,15 +728,15 @@
         <div class="container">
             <div class="row g-4 mb-5">
                 <div class="col-lg-4">
-                    <a class="navbar-brand mb-3 d-block" href="#">
+                    <a class="navbar-brand mb-3 d-block" href="{{ url_for('main.index') }}">
                         <div class="icon-box primary d-inline-flex mx-0 mb-0"
                             style="width: 32px; height: 32px; font-size: 0.9rem;">
                             <i class="fas fa-heartbeat"></i>
                         </div>
-                        <span class="fs-4 text-primary fw-bold">CarePoint</span>
+                        <span class="fs-4 text-primary fw-bold">{{ branding.name }}</span>
                     </a>
-                    <p class="text-secondary small">Empowering healthcare through artificial intelligence. We provide
-                        cutting-edge solutions for patients and providers.</p>
+                    <p class="text-secondary small">{{ branding.tagline }} for registration, investigations, reporting,
+                        billing, and secure patient delivery.</p>
                 </div>
                 <div class="col-6 col-lg-2">
                     <h6 class="fw-bold mb-3">Platform</h6>
@@ -737,17 +745,16 @@
                                 class="text-secondary text-decoration-none small">Features</a></li>
                         <li class="mb-2"><a href="{{ url_for('main.about') }}"
                                 class="text-secondary text-decoration-none small">About Us</a></li>
-                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Doctors</a></li>
+                        <li class="mb-2"><a href="{{ url_for('doctor_search.listing') }}" class="text-secondary text-decoration-none small">Doctors</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-2">
                     <h6 class="fw-bold mb-3">Support</h6>
                     <ul class="list-unstyled">
-                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Help Center</a>
+                        <li class="mb-2"><a href="{{ url_for('main.contact') }}" class="text-secondary text-decoration-none small">Contact</a>
                         </li>
-                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Privacy
-                                Policy</a></li>
-                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Terms</a></li>
+                        <li class="mb-2"><a href="{{ url_for('main.contact') }}" class="text-secondary text-decoration-none small">Privacy &amp; support</a></li>
+                        <li class="mb-2"><a href="{{ url_for('main.contact') }}" class="text-secondary text-decoration-none small">Terms &amp; support</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4">
@@ -760,7 +767,7 @@
                 </div>
             </div>
             <div class="text-center pt-4 border-top">
-                <p class="mb-0 text-secondary small">&copy; 2025 CarePoint AI Healthcare. All rights reserved.</p>
+                <p class="mb-0 text-secondary small">&copy; 2026 {{ branding.name }}. All rights reserved.</p>
             </div>
         </div>
     </footer>

@@ -1,836 +1,341 @@
 {% extends "base.html" %}
 {% set hide_navbar = true %}
 {% set hide_footer = true %}
-{% block title %}ARUL Hospital — Tirupattur | Quality Healthcare for Every Family{% endblock %}
+{% block title %}SUSI SCAN | Advanced Diagnostic & Imaging Centre | Tirupattur{% endblock %}
 
 {% block extra_css %}
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --blue:#1a3b6e;--blue-d:#0a1628;--blue-l:#2563eb;--teal:#0d9488;--navy:#0f172a;
-  --white:#ffffff;--bg:#f8fafc;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
-  --red:#dc2626;--green:#16a34a;--gold:#f59e0b;--purple:#7c3aed;--pink:#db2777;
-  --shadow-sm:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06);
-  --shadow-md:0 4px 16px rgba(0,0,0,.06);
-  --shadow-lg:0 12px 40px rgba(0,0,0,.08);
-  --shadow-xl:0 24px 60px rgba(0,0,0,.1);
-  --gradient-primary:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
-  --gradient-accent:linear-gradient(135deg,#0d9488 0%,#059669 100%);
+:root {
+  --primary: #123b5d;
+  --primary-dark: #08283f;
+  --secondary: #0f766e;
+  --cyan: #35b8b0;
+  --background: #f5f8f9;
+  --surface: #ffffff;
+  --text: #102a3b;
+  --muted: #607887;
+  --border: #dce7eb;
+  --success: #16836f;
+  --warning: #b7791f;
+  --danger: #b94a48;
+  --shadow: 0 18px 48px rgba(16, 54, 76, .08);
+  --radius: 14px;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:'Poppins','DM Sans',system-ui,sans-serif;color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-a{text-decoration:none;color:inherit;}
-.container{max-width:1240px;margin:0 auto;padding:0 24px;}
-
-/* ── Scroll reveal ── */
-[data-reveal]{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
-[data-reveal].visible{opacity:1;transform:translateY(0);}
-[data-reveal="delay-1"]{transition-delay:.12s;}
-[data-reveal="delay-2"]{transition-delay:.24s;}
-[data-reveal="delay-3"]{transition-delay:.36s;}
-
-/* ═══ TOP BAR ═══ */
-.topbar{background:linear-gradient(90deg,#0a1628,#0f172a);padding:12px 0;font-size:.8rem;color:rgba(255,255,255,.75);font-weight:500;}
-.topbar a{color:rgba(255,255,255,.95);transition:all .2s;font-weight:600;display:inline-flex;align-items:center;gap:5px;}
-.topbar a:hover{color:#06b6d4;transform:translateX(2px);}
-.topbar .sep{margin:0 12px;opacity:.3;font-weight:300;}
-.amb-pill{background:var(--red);color:#fff!important;padding:4px 16px;border-radius:50px;font-weight:700;font-size:.74rem;letter-spacing:.3px;animation:ambGlow 2s infinite;display:inline-flex;align-items:center;gap:5px;}
-@keyframes ambGlow{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.4)}50%{box-shadow:0 0 0 8px rgba(220,38,38,0)}}
-
-/* ═══ NAVBAR ═══ */
-.nav-main{background:rgba(255,255,255,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:999;transition:all .3s;}
-.nav-main.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.1);background:rgba(255,255,255,.98);}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;}
-.logo{display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .2s;}
-.logo:hover{transform:scale(1.02);}
-.logo-mark{width:48px;height:48px;border-radius:12px;background:var(--gradient-primary);display:grid;place-items:center;color:#fff;font-size:1.3rem;box-shadow:0 4px 16px rgba(37,99,235,.25);font-weight:bold;}
-.logo-txt{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,#1a3b6e,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.5px;}
-.logo-sub{font-size:.68rem;color:var(--teal);text-transform:uppercase;letter-spacing:2px;display:block;margin-top:-4px;font-weight:700;}
-.nav-links{display:flex;gap:0;list-style:none;position:relative;}
-.nav-item{position:relative;}
-.nav-item>a{font-size:.9rem;font-weight:600;color:var(--text);padding:24px 16px;display:flex;align-items:center;gap:4px;position:relative;transition:color .15s;cursor:pointer;}
-.nav-item>a::after{content:'';position:absolute;bottom:0;left:16px;right:16px;height:3px;background:var(--blue-l);border-radius:2px;transform:scaleX(0);transition:transform .25s cubic-bezier(.4,0,.2,1);}
-.nav-item>a:hover{color:var(--blue-l);}
-.nav-item:hover>a::after{transform:scaleX(1);}
-.nav-item>a .fa-chevron-down{font-size:.55rem;margin-left:2px;transition:transform .25s;}
-.nav-item:hover>a .fa-chevron-down{transform:rotate(180deg);}
-
-/* Mega dropdown */
-.mega-drop{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(6px);background:var(--white);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-xl);padding:32px 36px;min-width:520px;opacity:0;visibility:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);z-index:1000;pointer-events:none;}
-.nav-item:hover .mega-drop{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);}
-.mega-drop h5{font-size:.98rem;font-weight:800;color:var(--blue);margin-bottom:12px;padding-bottom:10px;border-bottom:3px solid var(--blue-l);display:inline-block;}
-.mega-list{list-style:none;padding:0;margin:0;}
-.mega-list li{margin-bottom:6px;}
-.mega-list li a{font-size:.87rem;color:var(--text);padding:9px 12px;border-radius:8px;display:flex;align-items:center;gap:10px;transition:all .15s;font-weight:500;}
-.mega-list li a:hover{background:rgba(37,99,235,.08);color:var(--blue-l);transform:translateX(2px);}
-.mega-list li a i{color:var(--blue-l);width:18px;text-align:center;font-size:.85rem;}
-.mega-desc{font-size:.82rem;color:var(--muted);line-height:1.7;margin-top:12px;}
-.mega-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-
-.nav-right{display:flex;align-items:center;gap:10px;}
-.btn-login{font-size:.87rem;font-weight:700;color:var(--blue);padding:10px 22px;border:2px solid var(--blue);border-radius:10px;transition:all .25s;background:transparent;}
-.btn-login:hover{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(26,59,110,.2);transform:translateY(-1px);}
-.btn-appt{font-size:.87rem;font-weight:800;color:#fff;background:var(--gradient-primary);padding:10px 24px;border-radius:10px;display:inline-flex;align-items:center;gap:7px;transition:all .25s;border:none;box-shadow:0 4px 16px rgba(37,99,235,.3);cursor:pointer;}
-.btn-appt:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.4);background:linear-gradient(135deg,#1d4ed8,#1e40af);}
-.btn-staff{font-size:.77rem;color:var(--muted);padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;background:transparent;transition:all .2s;font-weight:600;}
-.btn-staff:hover{border-color:var(--gold);color:var(--gold);background:rgba(245,158,11,.05);}
-.mob-tog{display:none;background:none;border:none;font-size:1.3rem;color:var(--blue);cursor:pointer;}
-
-/* ═══ HERO — Premium Video Background ═══ */
-.hero{position:relative;overflow:hidden;background:var(--navy);}
-.hero-video-container{position:relative;width:100%;height:650px;overflow:hidden;background:linear-gradient(135deg,#0a1628 0%,#1a3b6e 100%);}
-.hero-video{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.45) contrast(1.1);animation:zoomVideo 20s ease-in-out infinite;}
-@keyframes zoomVideo{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.hero-video::-webkit-media-controls{display:none;}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,25,50,.92) 0%,rgba(10,25,50,.75) 45%,rgba(10,25,50,.35) 100%);}
-.hero-content{position:absolute;inset:0;display:flex;align-items:center;}
-.hero-text{max-width:620px;animation:heroSlideIn .8s cubic-bezier(.34,1.56,.64,1);}
-@keyframes heroSlideIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
-.hero-tag{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.15);color:rgba(255,255,255,.95);padding:9px 20px;border-radius:50px;font-size:.76rem;font-weight:800;letter-spacing:1px;margin-bottom:24px;text-transform:uppercase;}
-.hero-tag .dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:dotBlink 2s infinite;box-shadow:0 0 8px rgba(34,197,94,.5);}
-@keyframes dotBlink{0%,100%{opacity:1}50%{opacity:.3}}
-.hero h1{font-family:'DM Serif Display',serif;font-size:3.8rem;font-weight:300;color:#fff;line-height:1.08;margin-bottom:18px;letter-spacing:-.5px;}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#67e8f9,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;}
-.hero-p{font-size:1.05rem;color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:36px;font-weight:400;max-width:580px;}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
-.btn-hero{padding:15px 32px;border-radius:11px;font-weight:800;font-size:.95rem;display:inline-flex;align-items:center;gap:9px;transition:all .35s cubic-bezier(.34,1.56,.64,1);border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2);}
-.btn-hero.primary{background:#fff;color:var(--blue);box-shadow:0 8px 28px rgba(255,255,255,.15);}
-.btn-hero.primary:hover{box-shadow:0 12px 40px rgba(255,255,255,.2);transform:translateY(-3px);}
-.btn-hero.outline{background:transparent;color:#fff;border:2.5px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);}
-.btn-hero.outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6);transform:translateY(-2px);}
-.hero-trust{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
-.hero-trust-item{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.6);font-size:.85rem;font-weight:600;}
-.hero-trust-item i{color:#06b6d4;font-size:1rem;animation:trustFloat 3s ease-in-out infinite;}
-@keyframes trustFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.hero-trust-divider{width:1px;height:20px;background:rgba(255,255,255,.15);}
-
-/* ═══ FLOATING APPOINTMENT WIDGET ═══ */
-.float-appt{position:fixed;bottom:32px;right:32px;z-index:998;display:flex;flex-direction:column;gap:12px;align-items:flex-end;}
-.float-appt-btn{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;cursor:pointer;border:none;transition:all .3s;box-shadow:var(--shadow-lg);backdrop-filter:blur(8px);}
-.float-appt-btn.appt{background:var(--gradient-primary);color:#fff;}
-.float-appt-btn.appt:hover{transform:scale(1.1);box-shadow:0 10px 36px rgba(37,99,235,.4);}
-.float-appt-btn.wa{background:linear-gradient(135deg,#25d366,#1da851);color:#fff;}
-.float-appt-btn.wa:hover{transform:scale(1.1);box-shadow:0 10px 36px rgba(37,211,102,.4);}
-.float-appt-btn.phone{background:#fff;color:var(--blue);border:2px solid var(--blue-l);box-shadow:0 8px 24px rgba(37,99,235,.2);}
-.float-appt-btn.phone:hover{background:var(--blue-l);color:#fff;transform:scale(1.1);}
-
-/* ═══ QUICK BAR ═══ */
-.qbar{background:linear-gradient(180deg,#ffffff,#f8fafc);border-bottom:1px solid var(--border);backdrop-filter:blur(8px);}
-.qbar-inner{display:grid;grid-template-columns:repeat(4,1fr);}
-.qb{display:flex;align-items:center;gap:14px;padding:20px 22px;font-size:.89rem;font-weight:700;color:var(--text);border-right:1px solid var(--border);transition:all .3s;position:relative;overflow:hidden;}
-.qb::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.05),transparent);opacity:0;transition:opacity .3s;}
-.qb:hover::before{opacity:1;}
-.qb:last-child{border-right:none;}
-.qb:hover{color:var(--blue-l);background:rgba(37,99,235,.04);}
-.qb i{color:var(--blue-l);font-size:1.15rem;width:22px;text-align:center;position:relative;z-index:1;}
-.qb span{font-size:.73rem;color:var(--muted);display:block;font-weight:500;margin-top:2px;}
-
-/* ═══ SECTION HEADERS ═══ */
-.sec-hd{text-align:center;margin-bottom:56px;}
-.sec-hd .tag{display:inline-block;background:rgba(37,99,235,.08);color:var(--blue-l);padding:8px 18px;border-radius:50px;font-size:.78rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;font-family:'Poppins',sans-serif;}
-.sec-hd h2{font-family:'DM Serif Display',serif;font-size:2.8rem;font-weight:300;color:var(--blue);margin-bottom:12px;letter-spacing:-.4px;}
-.sec-hd h2 em{font-style:normal;color:var(--teal);font-weight:700;}
-.sec-hd p{color:var(--muted);font-size:.98rem;max-width:540px;margin:0 auto;line-height:1.8;font-weight:400;}
-
-/* ═══ DOCTORS ═══ */
-.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:32px;padding:20px 0;}
-.doc-card{background:var(--white);border-radius:22px;overflow:hidden;transition:all .5s cubic-bezier(.34,1.56,.64,1);text-align:center;position:relative;box-shadow:0 8px 32px rgba(0,0,0,.08);border:1px solid rgba(229,231,235,.6);}
-.doc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#2563eb,#0d9488);transform:scaleX(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1);z-index:10;}
-.doc-card:hover::before{transform:scaleX(1);}
-.doc-card:hover{box-shadow:0 20px 60px rgba(37,99,235,.15);transform:translateY(-12px);border-color:rgba(37,99,235,.2);}
-.doc-card::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(37,99,235,.03),rgba(13,148,136,.02));opacity:0;transition:opacity .5s;pointer-events:none;z-index:1;}
-.doc-card:hover::after{opacity:1;}
-.doc-card-img{position:relative;width:100%;height:320px;overflow:hidden;background:linear-gradient(135deg,#dbeafe,#ccfbf1);}
-.doc-card img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.34,1.56,.64,1);}
-.doc-card:hover img{transform:scale(1.08);}
-.doc-card .ph{width:100%;height:320px;background:linear-gradient(135deg,#dbeafe 0%,#bfdbfe 50%,#ccfbf1 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
-.doc-card .ph::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,rgba(255,255,255,.2),transparent);animation:shimmer 3s infinite;}
-@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.doc-card .ph i{font-size:5rem;color:#7dd3fc;opacity:.8;}
-.doc-card .info{padding:28px 24px 32px;position:relative;z-index:2;}
-.doc-card .info h4{font-size:1.18rem;font-weight:800;color:var(--blue);margin-bottom:8px;letter-spacing:-.3px;}
-.doc-card .info .spec{font-size:.92rem;color:var(--teal);font-weight:700;margin-bottom:12px;display:block;}
-.doc-card .info .qual{font-size:.82rem;color:var(--muted);margin-top:10px;font-weight:500;line-height:1.6;}
-.doc-card .experience{display:inline-block;background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(13,148,136,.08));padding:10px 18px;border-radius:25px;font-size:.8rem;color:var(--blue);font-weight:700;margin-top:14px;border:1px solid rgba(37,99,235,.15);}
-.doc-card .badge{position:absolute;top:-8px;right:16px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;padding:8px 16px;border-radius:50px;font-size:.7rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 4px 12px rgba(37,99,235,.3);z-index:5;}
-
-
-/* ═══ SERVICES ═══ */
-.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.04);}
-.svc{padding:40px 24px;text-align:center;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:all .35s;position:relative;overflow:hidden;cursor:default;background:var(--white);}
-.svc::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(37,99,235,.03),transparent);opacity:0;transition:opacity .35s;}
-.svc:nth-child(4n){border-right:none;}
-.svc:nth-child(n+5){border-bottom:none;}
-.svc:hover::before{opacity:1;}
-.svc:hover{transform:scale(1.02);z-index:1;box-shadow:0 8px 32px rgba(37,99,235,.12);}
-.svc-ico{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;margin:0 auto 16px;font-size:1.6rem;position:relative;z-index:1;transition:all .4s;box-shadow:0 4px 12px rgba(0,0,0,.08);}
-.svc:hover .svc-ico{transform:translateY(-6px) scale(1.08);}
-.svc h4{font-size:.98rem;font-weight:800;margin-bottom:8px;position:relative;z-index:1;color:var(--blue);}
-.svc p{font-size:.85rem;color:var(--muted);margin:0;line-height:1.7;position:relative;z-index:1;font-weight:500;}
-
-/* ═══ STATS ═══ */
-.stats-section{position:relative;overflow:hidden;background:var(--navy);}
-.stats-section .bg-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:brightness(.2) blur(2px);mix-blend-mode:multiply;}
-.stats-inner{position:relative;z-index:2;padding:80px 0;}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center;}
-.stat-card{padding:16px;position:relative;}
-.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.05);border-radius:12px;opacity:0;transition:opacity .3s;}
-.stat-card:hover::before{opacity:1;}
-.stat-num{font-family:'DM Serif Display',serif;font-size:3.4rem;color:#fff;line-height:1;margin-bottom:8px;font-weight:300;}
-.stat-num .accent{color:#06b6d4;}
-.stat-label{font-size:.92rem;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.5px;}
-
-/* ═══ WHY US ═══ */
-.why-row{display:grid;grid-template-columns:5fr 7fr;gap:52px;align-items:center;}
-.why-left .tag{display:inline-block;background:rgba(37,99,235,.08);color:var(--blue-l);padding:8px 18px;border-radius:50px;font-size:.78rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
-.why-left h2{font-family:'DM Serif Display',serif;font-size:2.6rem;color:var(--blue);line-height:1.15;margin-bottom:18px;font-weight:300;}
-.why-left h2 span{color:var(--teal);font-weight:700;}
-.why-left>p{font-size:.96rem;color:var(--muted);line-height:1.8;margin-bottom:28px;font-weight:400;}
-.why-left .btn-why{background:var(--gradient-primary);color:#fff;padding:14px 28px;border-radius:11px;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:9px;transition:all .3s;border:none;cursor:pointer;box-shadow:0 6px 20px rgba(37,99,235,.25);}
-.why-left .btn-why:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(37,99,235,.35);}
-.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-.wc{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:28px 24px;transition:all .35s;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.03);}
-.wc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient-primary);transform:scaleX(0);transition:transform .4s;}
-.wc:hover::before{transform:scaleX(1);}
-.wc:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);}
-.wc .bar{position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px;}
-.wc .ico{font-size:1.4rem;margin-bottom:12px;}
-.wc h4{font-size:.96rem;font-weight:800;margin-bottom:6px;color:var(--blue);}
-.wc p{font-size:.83rem;color:var(--muted);margin:0;line-height:1.7;font-weight:500;}
-
-/* ═══ TESTIMONIAL / TRUST STRIP ═══ */
-.trust-section{background:linear-gradient(180deg,#fff,#f8fafc);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;}
-.trust-track{display:flex;gap:52px;align-items:center;padding:24px 0;animation:trustScroll 28s linear infinite;width:max-content;}
-.trust-track:hover{animation-play-state:paused;}
-@keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.trust-item{display:flex;align-items:center;gap:12px;white-space:nowrap;color:var(--text);font-size:.9rem;font-weight:700;letter-spacing:.3px;}
-.trust-item i{color:var(--blue-l);font-size:1.1rem;}
-.trust-item .stars{color:var(--gold);font-size:.8rem;display:flex;gap:3px;}
-
-/* ═══ INFO CARDS ═══ */
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-.info-card{border-radius:18px;padding:36px 32px;transition:all .35s;border:1.5px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.03);}
-.info-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.08);}
-.info-card h4{font-size:1.08rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:10px;color:var(--blue);}
-.info-card .content{font-size:.93rem;line-height:2.1;color:var(--text);font-weight:500;}
-.info-card ul{font-size:.91rem;padding-left:20px;margin:0;line-height:2.2;color:var(--text);font-weight:500;}
-
-/* ═══ CTA BANNER ═══ */
-.cta-sec{position:relative;overflow:hidden;}
-.cta-sec .bg-img{width:100%;height:320px;object-fit:cover;filter:brightness(.35);}
-.cta-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;}
-.cta-over h2{font-family:'DM Serif Display',serif;font-size:2.6rem;color:#fff;margin-bottom:12px;font-weight:300;}
-.cta-over p{color:rgba(255,255,255,.65);font-size:1.05rem;margin-bottom:28px;font-weight:400;}
-.cta-over .btn-cta{background:#fff;color:var(--blue);padding:15px 32px;border-radius:11px;font-weight:800;font-size:.97rem;display:inline-flex;align-items:center;gap:9px;transition:all .3s;box-shadow:0 8px 28px rgba(0,0,0,.15);cursor:pointer;}
-.cta-over .btn-cta:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.2);}
-
-/* ═══ FOOTER ═══ */
-.ft{background:linear-gradient(135deg,#0a1628,#0f172a);padding:56px 0 22px;color:rgba(255,255,255,.5);font-size:.87rem;}
-.ft h5{font-size:.92rem;font-weight:800;color:#fff;margin-bottom:16px;letter-spacing:.3px;}
-.ft a{color:rgba(255,255,255,.5);display:block;margin-bottom:8px;font-size:.84rem;transition:all .2s;font-weight:500;}
-.ft a:hover{color:#67e8f9;transform:translateX(3px);}
-.ft-bot{border-top:1px solid rgba(255,255,255,.08);margin-top:28px;padding-top:16px;text-align:center;font-size:.79rem;color:rgba(255,255,255,.3);}
-
-/* Modal */
-.mod-staff .modal-content{border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow-xl);background:var(--white);}
-.mod-staff .modal-header{background:var(--gradient-primary);color:#fff;border-radius:16px 16px 0 0;border:none;font-weight:800;padding:24px;}
-.mod-staff .btn-close{filter:invert(1);opacity:.6;}
-
-/* ═══ RESPONSIVE ═══ */
-@media(max-width:991px){
-  .nav-links{display:none;}.mob-tog{display:block;}
-  .mega-drop{display:none!important;}
-  .hero-video-container{height:480px;}
-  .hero h1{font-size:2.6rem;}.hero-tag{font-size:.71rem;}
-  .svc-grid{grid-template-columns:repeat(2,1fr);}
-  .svc:nth-child(2n){border-right:none;}
-  .svc:nth-child(n+7){border-bottom:none;}
-  .stats-grid{grid-template-columns:repeat(2,1fr);}
-  .why-row{grid-template-columns:1fr;}
-  .info-grid{grid-template-columns:1fr;}
-  .qbar-inner{grid-template-columns:repeat(2,1fr);}
-  .qb:nth-child(2){border-right:none;}
-  .qb:nth-child(-n+2){border-bottom:1px solid var(--border);}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--text); font-family: 'Manrope', 'DM Sans', sans-serif; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.susi-page { min-height: 100vh; }
+.susi-container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+.susi-header { position: absolute; inset: 0 0 auto; z-index: 10; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.13); background: linear-gradient(180deg, rgba(3,19,32,.72), rgba(3,19,32,.12)); color: #fff; }
+.susi-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.susi-logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .04em; }
+.susi-logo-mark { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.35); border-radius: 11px; background: rgba(255,255,255,.12); color: #8be3dc; font-size: 1rem; }
+.susi-logo-text { font-size: 1.15rem; }
+.susi-logo-sub { display: block; margin-top: 2px; color: rgba(255,255,255,.62); font-size: .62rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.susi-nav { display: flex; align-items: center; gap: 25px; font-size: .78rem; font-weight: 700; color: rgba(255,255,255,.78); }
+.susi-nav a:hover { color: #fff; }
+.susi-header-actions { display: flex; align-items: center; gap: 7px; }
+.susi-login { padding: 9px 10px; font-size: .7rem; font-weight: 700; color: rgba(255,255,255,.9); white-space: nowrap; }
+.susi-portal-link { padding: 9px 10px; border-left: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.9); font-size: .7rem; font-weight: 700; white-space: nowrap; }
+.susi-portal-link:hover, .susi-login:hover { color: #9ae3dc; }
+.susi-header-cta, .susi-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--secondary); color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .01em; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+.susi-header-cta { min-height: 40px; padding: 0 16px; background: #fff; color: var(--primary); }
+.susi-button:hover, .susi-header-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15,118,110,.22); color: #fff; }
+.susi-header-cta:hover { color: var(--primary); }
+.susi-menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; background: rgba(255,255,255,.1); color: #fff; }
+.susi-mobile-menu { display: none; }
+.susi-hero { position: relative; min-height: 720px; display: flex; align-items: center; overflow: hidden; background: var(--primary-dark); color: #fff; }
+.susi-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(5,25,42,.97) 8%, rgba(8,40,63,.85) 48%, rgba(8,40,63,.38) 100%); z-index: 1; }
+.susi-hero::after { content: ''; position: absolute; inset: auto 0 0; height: 150px; z-index: 2; background: linear-gradient(transparent, var(--background)); pointer-events: none; }
+.susi-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .66; filter: saturate(.78) contrast(1.12); }
+.susi-hero-content { position: relative; z-index: 3; width: 100%; padding: 128px 0 105px; }
+.susi-hero-grid { display: grid; grid-template-columns: minmax(0, 780px); align-items: center; }
+.susi-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; color: #9ae3dc; font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.susi-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--cyan); }
+.susi-hero h1 { max-width: 720px; margin: 0 0 22px; font-size: clamp(3rem, 5vw, 5.35rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 800; }
+.susi-hero h1 span { color: #72d9d1; }
+.susi-hero-copy { max-width: 570px; margin: 0 0 32px; color: rgba(255,255,255,.78); font-size: 1rem; line-height: 1.8; }
+.susi-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+.susi-button-light { background: #fff; color: var(--primary); }
+.susi-button-light:hover { color: var(--primary); }
+.susi-button-outline { border: 1px solid rgba(255,255,255,.36); background: rgba(255,255,255,.06); color: #fff; }
+.susi-button-outline:hover { background: rgba(255,255,255,.16); }
+.susi-trust-row { display: flex; flex-wrap: wrap; gap: 20px; color: rgba(255,255,255,.72); font-size: .73rem; font-weight: 700; }
+.susi-trust-row span { display: inline-flex; align-items: center; gap: 8px; }
+.susi-trust-row i { color: #7be0d6; }
+.susi-section { padding: 100px 0; }
+.susi-section-header { max-width: 650px; margin-bottom: 42px; }
+.susi-section-header.center { margin-right: auto; margin-left: auto; text-align: center; }
+.susi-label { margin-bottom: 14px; color: var(--secondary); font-size: .68rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.susi-section h2 { margin: 0 0 14px; color: var(--primary); font-size: clamp(2rem, 3.4vw, 3.35rem); line-height: 1.08; letter-spacing: -.045em; }
+.susi-section-header p { margin: 0; color: var(--muted); line-height: 1.8; font-size: .92rem; }
+.susi-quick { position: relative; z-index: 4; margin-top: -34px; }
+.susi-quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+.susi-quick-item { display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 17px 20px; border-right: 1px solid var(--border); }
+.susi-quick-item:last-child { border-right: 0; }
+.susi-quick-item i { color: var(--secondary); font-size: 1.1rem; }
+.susi-quick-item strong { display: block; margin-bottom: 4px; color: var(--primary); font-size: .77rem; }
+.susi-quick-item span { color: var(--muted); font-size: .68rem; }
+.susi-trust { background: var(--surface); }
+.susi-trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.susi-trust-card { padding: 26px 22px 24px; background: var(--surface); }
+.susi-trust-card i { margin-bottom: 18px; color: var(--secondary); font-size: 1.25rem; }
+.susi-trust-card h3 { margin: 0 0 8px; color: var(--primary); font-size: .9rem; }
+.susi-trust-card p { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.7; }
+.susi-services { background: #f0f6f7; }
+.susi-service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.susi-service-card { display: flex; min-height: 205px; flex-direction: column; padding: 25px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); transition: transform .25s ease, box-shadow .25s ease; }
+.susi-service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.susi-service-icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 24px; border-radius: 9px; background: #e1f2f0; color: var(--secondary); }
+.susi-service-card h3 { margin: 0 0 9px; color: var(--primary); font-size: .95rem; }
+.susi-service-card p { flex: 1; margin: 0 0 18px; color: var(--muted); font-size: .76rem; line-height: 1.65; }
+.susi-link { color: var(--secondary); font-size: .72rem; font-weight: 800; }
+.susi-workflow { background: var(--surface); }
+.susi-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.susi-step { position: relative; padding: 10px 28px 10px 0; }
+.susi-step:not(:last-child)::after { content: ''; position: absolute; top: 29px; right: 20px; width: calc(100% - 68px); height: 1px; background: var(--border); }
+.susi-step-number { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 22px; border: 1px solid #b9d8d5; border-radius: 50%; background: #eef9f7; color: var(--secondary); font-size: .72rem; font-weight: 800; }
+.susi-step h3 { margin: 0 0 8px; color: var(--primary); font-size: .92rem; }
+.susi-step p { max-width: 190px; margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.65; }
+.susi-digital { background: #eaf3f4; }
+.susi-digital-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 80px; }
+.susi-report-window { position: relative; min-height: 360px; padding: 18px; border: 1px solid #bcd5d8; border-radius: 15px; background: #dfecee; box-shadow: 0 24px 45px rgba(18,59,93,.1); }
+.susi-report-window video { width: 100%; height: 320px; object-fit: cover; border-radius: 8px; filter: saturate(.8); }
+.susi-report-sheet { position: absolute; right: -22px; bottom: -20px; width: 185px; padding: 16px; border: 1px solid var(--border); border-radius: 9px; background: #fff; box-shadow: 0 15px 30px rgba(18,59,93,.14); }
+.susi-report-sheet strong { display: block; margin-bottom: 10px; color: var(--primary); font-size: .7rem; }
+.susi-report-line { height: 5px; margin: 8px 0; border-radius: 3px; background: #dce9eb; }
+.susi-report-line.short { width: 62%; }
+.susi-feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 18px; margin: 26px 0 30px; padding: 0; list-style: none; color: var(--text); font-size: .77rem; }
+.susi-feature-list li::before { content: '\f00c'; margin-right: 9px; color: var(--success); font-family: 'Font Awesome 6 Free'; font-weight: 900; }
+.susi-history { background: var(--surface); }
+.susi-history-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 110px; }
+.susi-timeline { border-left: 1px solid #b7d2d4; }
+.susi-timeline-item { position: relative; padding: 0 0 30px 30px; }
+.susi-timeline-item:last-child { padding-bottom: 0; }
+.susi-timeline-item::before { content: ''; position: absolute; top: 3px; left: -6px; width: 11px; height: 11px; border: 3px solid var(--surface); border-radius: 50%; background: var(--secondary); box-shadow: 0 0 0 1px var(--secondary); }
+.susi-timeline-item time { display: block; margin-bottom: 5px; color: var(--secondary); font-size: .7rem; font-weight: 800; }
+.susi-timeline-item strong { display: block; color: var(--primary); font-size: .9rem; }
+.susi-timeline-item span { color: var(--muted); font-size: .75rem; }
+.susi-referral { background: var(--primary); color: #fff; }
+.susi-referral h2 { color: #fff; }
+.susi-referral p { color: rgba(255,255,255,.7); }
+.susi-referral-flow { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; margin-top: 40px; }
+.susi-flow-item { text-align: center; }
+.susi-flow-item i { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(255,255,255,.08); color: #8be3dc; }
+.susi-flow-item span { color: rgba(255,255,255,.8); font-size: .72rem; font-weight: 700; }
+.susi-flow-arrow { color: rgba(255,255,255,.45); text-align: center; }
+.susi-contact { background: #f0f6f7; }
+.susi-contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: stretch; }
+.susi-contact-details { display: grid; gap: 16px; margin-top: 28px; }
+.susi-contact-detail { display: flex; gap: 14px; align-items: flex-start; }
+.susi-contact-detail i { width: 20px; padding-top: 3px; color: var(--secondary); }
+.susi-contact-detail strong { display: block; margin-bottom: 4px; color: var(--primary); font-size: .75rem; }
+.susi-contact-detail span { color: var(--muted); font-size: .77rem; line-height: 1.5; }
+.susi-map { min-height: 300px; display: grid; place-items: center; border: 1px solid #c5dade; border-radius: var(--radius); background: repeating-linear-gradient(135deg, #e5f0f1, #e5f0f1 12px, #dcebed 12px, #dcebed 13px); color: var(--secondary); text-align: center; }
+.susi-map i { display: block; margin-bottom: 10px; font-size: 1.5rem; }
+.susi-map span { display: block; color: var(--muted); font-size: .7rem; }
+.susi-final { padding: 90px 0; background: var(--primary-dark); color: #fff; text-align: center; }
+.susi-final h2 { max-width: 650px; margin: 0 auto 16px; color: #fff; }
+.susi-final p { max-width: 530px; margin: 0 auto 28px; color: rgba(255,255,255,.7); font-size: .9rem; line-height: 1.7; }
+.susi-footer { padding: 42px 0 20px; background: #061d2e; color: rgba(255,255,255,.58); }
+.susi-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 34px; }
+.susi-footer h3 { margin: 0 0 15px; color: #fff; font-size: .8rem; }
+.susi-footer p, .susi-footer a, .susi-footer span { display: block; margin: 0 0 9px; font-size: .72rem; line-height: 1.6; }
+.susi-footer a:hover { color: #8be3dc; }
+.susi-footer-bottom { display: flex; justify-content: space-between; gap: 15px; margin-top: 30px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.12); font-size: .66rem; }
+.susi-footer-bottom span { margin: 0; }
+@media (max-width: 980px) {
+  .susi-nav { gap: 14px; }
+  .susi-hero-grid, .susi-digital-grid, .susi-contact-grid { gap: 45px; }
+  .susi-hero-grid { grid-template-columns: 1fr .85fr; }
+  .susi-hero h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); }
+  .susi-quick-grid, .susi-trust-grid { grid-template-columns: repeat(2, 1fr); }
+  .susi-quick-item:nth-child(2) { border-right: 0; }
+  .susi-quick-item:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .susi-service-grid { grid-template-columns: repeat(2, 1fr); }
+  .susi-footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
-@media(max-width:576px){
-  .hero-video-container{height:380px;}
-  .hero h1{font-size:2rem;}.hero-video{filter:brightness(.55);}
-  .hero-btns{flex-direction:column;align-items:flex-start;}
-  .hero-trust{flex-direction:column;gap:12px;align-items:flex-start;}
-  .nav-right .btn-login,.nav-right .btn-staff{display:none;}
-  .svc-grid{grid-template-columns:1fr;}
-  .svc{border-right:none!important;border-bottom:1px solid var(--border)!important;}
-  .svc:last-child{border-bottom:none!important;}
-  .stats-grid{grid-template-columns:1fr;}
-  .why-cards{grid-template-columns:1fr;}
-  .sec-hd h2{font-size:2.1rem;}
-  .qbar-inner{grid-template-columns:1fr;}
-  .qb{border-right:none!important;border-bottom:1px solid var(--border);}
-  .qb:last-child{border-bottom:none;}
-  .float-appt{bottom:12px;right:12px;}
-  .float-appt-btn{width:54px;height:54px;font-size:1.1rem;}
+@media (max-width: 1120px) and (min-width: 701px) {
+  .susi-container { width: min(100% - 32px, 1080px); }
+  .susi-nav { gap: 12px; }
+  .susi-header-actions { gap: 2px; }
+  .susi-login, .susi-portal-link { padding-right: 7px; padding-left: 7px; font-size: .66rem; }
+  .susi-header-cta { padding-right: 11px; padding-left: 11px; font-size: .68rem; }
 }
-
-/* ═══ FORCE DROPDOWN TEXT VISIBILITY (ALL THEMES) ═══ */
-.mega-drop{background:#ffffff !important;border:1px solid #e2e8f0 !important;box-shadow:0 24px 64px rgba(0,0,0,.14),0 8px 24px rgba(0,0,0,.06) !important;}
-.mega-drop h5{color:#1a3b6e !important;border-bottom:3px solid #2563eb !important;}
-.mega-drop .mega-list li a{color:#334155 !important;}
-.mega-drop .mega-list li a span{color:#334155 !important;}
-.mega-drop .mega-list li a:hover{color:#2563eb !important;background:rgba(37,99,235,.06) !important;}
-.mega-drop .mega-list li a i{color:#2563eb !important;}
-.mega-drop .mega-desc{color:#64748b !important;}
-.mega-drop .mega-desc *{color:inherit !important;}
-.mega-drop p{color:#64748b !important;}
-.mega-drop strong{color:#334155 !important;}
-
-/* ═══ FORCE DOCTOR CARD VISIBILITY ═══ */
-.doc-card{background:#ffffff !important;border:none !important;box-shadow:0 8px 32px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04) !important;}
-.doc-card:hover{box-shadow:0 24px 64px rgba(37,99,235,.15),0 8px 24px rgba(0,0,0,.08) !important;transform:translateY(-12px) !important;}
-.doc-card .doc-card-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top,#ffffff,transparent);z-index:2;pointer-events:none;}
-.doc-card .info{background:#ffffff !important;padding:24px 24px 28px !important;position:relative;z-index:3;}
-.doc-card .info h4{color:#0f172a !important;font-size:1.18rem !important;font-weight:800 !important;}
-.doc-card .info .spec{color:#0d9488 !important;font-size:.92rem !important;font-weight:700 !important;display:flex !important;align-items:center !important;gap:6px !important;}
-.doc-card .info .spec::before{content:'';width:18px;height:2px;background:linear-gradient(90deg,#0d9488,#06b6d4);border-radius:1px;flex-shrink:0;}
-.doc-card .info .qual{color:#64748b !important;font-size:.84rem !important;font-weight:500 !important;display:flex !important;align-items:center !important;gap:8px !important;}
-.doc-card .info .qual i{color:#2563eb !important;font-size:.78rem;flex-shrink:0;}
-.doc-card .experience{color:#1a3b6e !important;background:linear-gradient(135deg,rgba(197,162,85,.08),rgba(37,99,235,.06)) !important;border:1px solid rgba(197,162,85,.2) !important;display:inline-flex;align-items:center;gap:6px;}
-.doc-card .experience i{color:#c5a255 !important;}
-.doc-book-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 20px;background:var(--gradient-primary);color:#fff !important;border-radius:10px;font-size:.84rem;font-weight:700;transition:all .3s;box-shadow:0 4px 16px rgba(37,99,235,.2);text-decoration:none !important;letter-spacing:.2px;}
-.doc-book-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.3);background:linear-gradient(135deg,#1d4ed8,#1e40af);color:#fff !important;}
-
-/* ═══ LUXURY DESIGN ENHANCEMENTS ═══ */
-:root{--gold:#c5a255;--gold-light:#e8d5a0;}
-
-/* Premium section divider */
-.luxury-divider{height:3px;background:linear-gradient(90deg,transparent 5%,#c5a255 30%,#e8d5a0 50%,#c5a255 70%,transparent 95%);margin:0;border:none;opacity:.5;}
-
-/* Premium hero shimmer text */
-.hero h1{text-shadow:0 4px 40px rgba(0,0,0,.3);}
-.hero h1 em{background:linear-gradient(90deg,#67e8f9,#06b6d4,#67e8f9);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmerText 4s linear infinite;}
-@keyframes shimmerText{to{background-position:200% center;}}
-
-/* Enhanced hero tag */
-.hero-tag{border-color:rgba(198,162,85,.3) !important;background:rgba(198,162,85,.08) !important;}
-
-/* Premium section headers */
-.sec-hd .tag{background:linear-gradient(135deg,rgba(197,162,85,.12),rgba(37,99,235,.08)) !important;color:#8b6914 !important;border:1px solid rgba(197,162,85,.2);}
-.sec-hd h2{color:#0f172a !important;}
-.sec-hd h2 em{color:#0d9488 !important;font-style:normal !important;font-weight:700 !important;}
-.sec-hd p{color:#64748b !important;}
-
-/* Premium doctor section */
-#find-doctor{background:linear-gradient(180deg,#f8fafc 0%,#eef2f7 50%,#f0f4f8 100%) !important;position:relative;}
-#find-doctor::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#c5a255,#e8d5a0,#c5a255,transparent);}
-
-/* Premium stats */
-.stats-section{background:linear-gradient(135deg,#0a1628 0%,#0f2847 50%,#0a1628 100%) !important;}
-.stat-num{background:linear-gradient(135deg,#ffffff,#e0e7ff) !important;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important;background-clip:text !important;}
-.stat-num.accent{background:linear-gradient(135deg,#67e8f9,#06b6d4) !important;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important;background-clip:text !important;}
-.stat-label{color:rgba(255,255,255,.55) !important;}
-
-/* Premium service cards */
-.svc{background:#ffffff !important;}
-.svc:hover{box-shadow:0 12px 40px rgba(37,99,235,.1),0 4px 12px rgba(197,162,85,.06) !important;}
-.svc h4{color:#0f172a !important;}
-.svc p{color:#64748b !important;}
-.svc-ico{box-shadow:0 6px 16px rgba(0,0,0,.06),0 0 0 4px rgba(255,255,255,.8) !important;}
-
-/* Premium why cards */
-.wc{background:#ffffff !important;}
-.wc h4{color:#0f172a !important;}
-.wc p{color:#64748b !important;}
-
-/* Premium info cards */
-.info-card h4{color:#0f172a !important;}
-.info-card .content{color:#334155 !important;}
-.info-card ul{color:#334155 !important;}
-
-/* Quick bar */
-.qbar{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%) !important;border-bottom:1px solid rgba(197,162,85,.12) !important;}
-.qb{color:#0f172a !important;}
-.qb span{color:#64748b !important;}
-.qb:hover{background:linear-gradient(135deg,rgba(197,162,85,.04),rgba(37,99,235,.04)) !important;}
-
-/* Trust strip */
-.trust-section{background:linear-gradient(180deg,#fff,#fafbfd) !important;}
-.trust-item{color:#0f172a !important;}
-
-/* Luxury footer accent */
-.ft{position:relative;}
-.ft::before{content:'';display:block;height:3px;background:linear-gradient(90deg,#c5a255,#e8d5a0,#2563eb,#06b6d4);}
-
-/* CTA premium */
-.cta-sec .btn-cta{background:linear-gradient(135deg,#ffffff,#f0f4f8) !important;color:var(--blue) !important;box-shadow:0 12px 40px rgba(0,0,0,.2) !important;}
-.cta-sec .btn-cta:hover{box-shadow:0 16px 48px rgba(0,0,0,.25) !important;transform:translateY(-4px) !important;}
-.cta-over h2{color:#fff !important;}
-.cta-over p{color:rgba(255,255,255,.65) !important;}
-
-/* Floating buttons premium */
-.float-appt-btn{backdrop-filter:blur(12px) !important;}
-.float-appt-btn.appt{box-shadow:0 8px 28px rgba(37,99,235,.35) !important;}
-.float-appt-btn.wa{box-shadow:0 8px 28px rgba(37,211,102,.35) !important;}
-
-/* Nav premium */
-.nav-main{background:rgba(255,255,255,.97) !important;backdrop-filter:blur(24px) !important;}
-.nav-main.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.08),0 1px 4px rgba(197,162,85,.1) !important;}
-.btn-appt{box-shadow:0 6px 20px rgba(37,99,235,.3) !important;}
-.btn-appt:hover{box-shadow:0 10px 32px rgba(37,99,235,.4) !important;}
-
-/* Topbar premium */
-.topbar{background:linear-gradient(90deg,#070d1a,#0a1628,#0f172a) !important;border-bottom:1px solid rgba(197,162,85,.15);}
-.topbar a:hover{color:#c5a255 !important;}
-.amb-pill{animation:ambGlow 2s infinite;box-shadow:0 0 0 0 rgba(220,38,38,.4),0 4px 12px rgba(220,38,38,.25) !important;}
-
+@media (max-width: 700px) {
+  .susi-container { width: min(100% - 32px, 560px); }
+  .susi-header { padding: 15px 0; }
+  .susi-nav, .susi-login, .susi-portal-link { display: none; }
+  .susi-header-cta { display: none; }
+  .susi-menu-toggle { display: grid; place-items: center; }
+  .susi-mobile-menu { position: absolute; top: 72px; left: 16px; right: 16px; z-index: 12; padding: 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: rgba(5,25,42,.97); box-shadow: 0 16px 35px rgba(0,0,0,.25); }
+  .susi-mobile-menu.open { display: grid; }
+  .susi-mobile-menu a { padding: 13px 12px; border-bottom: 1px solid rgba(255,255,255,.1); color: #fff; font-size: .78rem; font-weight: 700; }
+  .susi-mobile-menu a:last-child { border-bottom: 0; }
+  .susi-hero { min-height: 780px; }
+  .susi-hero-content { padding: 92px 0 62px; }
+  .susi-hero-grid, .susi-digital-grid, .susi-history-grid, .susi-contact-grid { grid-template-columns: 1fr; gap: 44px; }
+  .susi-hero h1 { font-size: clamp(2.7rem, 12vw, 4rem); }
+  .susi-hero-copy { font-size: .9rem; }
+  .susi-quick { margin-top: -22px; }
+  .susi-quick-grid, .susi-trust-grid, .susi-service-grid { grid-template-columns: 1fr; }
+  .susi-quick-item, .susi-quick-item:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--border); }
+  .susi-quick-item:last-child { border-bottom: 0; }
+  .susi-section { padding: 68px 0; }
+  .susi-steps { grid-template-columns: 1fr; gap: 26px; }
+  .susi-step { padding: 0 0 0 62px; }
+  .susi-step:not(:last-child)::after { top: 53px; left: 20px; width: 1px; height: calc(100% + 20px); }
+  .susi-step-number { position: absolute; left: 0; top: 0; }
+  .susi-step p { max-width: none; }
+  .susi-report-window { min-height: 260px; }
+  .susi-report-window video { height: 220px; }
+  .susi-report-sheet { right: 10px; bottom: -25px; }
+  .susi-feature-list { grid-template-columns: 1fr; }
+  .susi-referral-flow { grid-template-columns: 1fr; gap: 14px; }
+  .susi-flow-arrow { transform: rotate(90deg); }
+  .susi-footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+  .susi-footer-bottom { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
 </style>
 {% endblock %}
 
 {% block content %}
-<!-- TOP BAR -->
-<div class="topbar">
-  <div class="container d-flex justify-content-between align-items-center">
-    <div><i class="fas fa-phone-alt me-1"></i><a href="tel:+919443966329">+91 94439 66329</a><span class="sep">|</span><i class="fas fa-envelope me-1"></i><a href="mailto:info@carepointhosp.com">info@carepointhosp.com</a></div>
-    <div><i class="fas fa-map-marker-alt me-1"></i> Ashok Nagar, Tirupattur<span class="sep">|</span><a href="tel:108" class="amb-pill"><i class="fas fa-plus-circle me-1"></i>AMBULANCE 108</a></div>
-  </div>
-</div>
+<div class="susi-page">
+  <header class="susi-header">
+    <div class="susi-container susi-header-inner">
+      <a class="susi-logo" href="{{ url_for('main.index') }}" aria-label="{{ branding.name }} home">
+        <span class="susi-logo-mark"><i class="fas fa-crosshairs"></i></span>
+        <span><span class="susi-logo-text">{{ branding.name }}</span><span class="susi-logo-sub">Diagnostic & Imaging Centre</span></span>
+      </a>
+      <nav class="susi-nav" aria-label="Primary navigation">
+        <a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="{{ url_for('doctor_search.listing') }}">Doctors</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="susi-header-actions">
+        <a class="susi-login" href="{{ url_for('auth.patient_login') }}">Patient Login</a>
+        <a class="susi-portal-link" href="{{ url_for('auth.doctor_login') }}">Doctor Login</a>
+        <a class="susi-portal-link" href="{{ url_for('auth.staff_login') }}">Staff Login</a>
+        <a class="susi-header-cta" href="{{ url_for('auth.patient_register') }}"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+        <button class="susi-menu-toggle" type="button" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+    <nav class="susi-mobile-menu" aria-label="Mobile navigation">
+      <a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="{{ url_for('doctor_search.listing') }}">Doctors</a><a href="#contact">Contact</a>
+      <a href="{{ url_for('auth.patient_login') }}">Patient Login</a><a href="{{ url_for('auth.doctor_login') }}">Doctor Login</a><a href="{{ url_for('auth.staff_login') }}">Staff Login</a><a href="{{ url_for('auth.patient_register') }}">Book an Appointment</a>
+    </nav>
+  </header>
 
-<!-- NAVBAR -->
-<div class="nav-main" id="mainNav">
-  <div class="container nav-inner">
-    <a href="{{ url_for('main.index') }}" class="logo">
-      <div class="logo-mark"><i class="fas fa-heartbeat"></i></div>
-      <div><div class="logo-txt">ARUL</div><div class="logo-sub">Hospital &bull; Tirupattur</div></div>
-    </a>
-
-    <ul class="nav-links">
-      <li class="nav-item"><a href="{{ url_for('main.index') }}">Home</a></li>
-
-      <!-- Health Tools -->
-      <li class="nav-item">
-        <a href="#">Tools <i class="fas fa-chevron-down"></i></a>
-        <div class="mega-drop" style="min-width:420px;">
-          <div class="mega-cols">
-            <div>
-              <h5>Health Tools</h5>
-              <ul class="mega-list">
-                <li><a href="{{ url_for('health_tools.bmi_calculator') }}"><i class="fas fa-weight"></i>BMI Calculator</a></li>
-                <li><a href="{{ url_for('health_tools.bmi_calculator') }}#heart"><i class="fas fa-heartbeat"></i>Heart Risk Assessment</a></li>
-                <li><a href="{{ url_for('health_tools.bmi_calculator') }}#bp"><i class="fas fa-stethoscope"></i>BP Category Checker</a></li>
-                <li><a href="{{ url_for('health_tools.index') }}"><i class="fas fa-tools"></i>All Health Tools</a></li>
-              </ul>
+  <main id="top">
+    <section class="susi-hero" aria-labelledby="hero-title">
+      <video class="susi-hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="{{ url_for('static', filename='susi-scan-hero-1.mp4') }}" type="video/mp4">
+      </video>
+      <div class="susi-hero-content">
+        <div class="susi-container susi-hero-grid">
+          <div>
+            <div class="susi-eyebrow">Advanced Diagnostic Care</div>
+            <h1 id="hero-title">Clarity in every scan.<br><span>Confidence in every diagnosis.</span></h1>
+            <p class="susi-hero-copy">Modern diagnostic and imaging services designed around accuracy, efficiency, and a better patient experience.</p>
+            <div class="susi-hero-actions">
+              <a class="susi-button susi-button-light" href="{{ url_for('auth.patient_register') }}">Book an Appointment <i class="fas fa-arrow-right"></i></a>
+              <a class="susi-button susi-button-outline" href="#services">Explore Services</a>
             </div>
-            <div>
-              <h5>Health Packages</h5>
-              <ul class="mega-list">
-                <li><a href="{{ url_for('main.features') }}"><i class="fas fa-box-open"></i>Checkup Packages</a></li>
-                <li><a href="{{ url_for('auth.patient_register') }}"><i class="fas fa-calendar-check"></i>Book Appointment</a></li>
-              </ul>
-            </div>
+            <div class="susi-trust-row"><span><i class="fas fa-check-circle"></i> Accurate diagnostics</span><span><i class="fas fa-file-medical"></i> Digital reports</span><span><i class="fas fa-user-heart"></i> Patient-centric care</span></div>
           </div>
         </div>
-      </li>
+      </div>
+    </section>
 
-      <!-- Specialities Dropdown -->
-      <li class="nav-item">
-        <a href="#">Specialities <i class="fas fa-chevron-down"></i></a>
-        <div class="mega-drop">
-          <div class="mega-cols">
-            <div>
-              <h5>Our Departments</h5>
-              <ul class="mega-list">
-                <li><a href="#departments"><i class="fas fa-stethoscope"></i>General Medicine</a></li>
-                <li><a href="#departments"><i class="fas fa-baby"></i>Pediatrics</a></li>
-                <li><a href="#departments"><i class="fas fa-heartbeat"></i>General Health Checkup</a></li>
-                <li><a href="#departments"><i class="fas fa-syringe"></i>Vaccination & Immunization</a></li>
-              </ul>
-            </div>
-            <div>
-              <h5>Services</h5>
-              <ul class="mega-list">
-                <li><a href="#departments"><i class="fas fa-procedures"></i>Minor Procedures</a></li>
-                <li><a href="#departments"><i class="fas fa-vial"></i>Lab & Diagnostics</a></li>
-                <li><a href="#departments"><i class="fas fa-pills"></i>Pharmacy</a></li>
-                <li><a href="#departments"><i class="fas fa-user-nurse"></i>Nursing Care</a></li>
-              </ul>
-            </div>
-          </div>
+    <section class="susi-quick" aria-label="Quick actions">
+      <div class="susi-container susi-quick-grid">
+        <a class="susi-quick-item" href="{{ url_for('auth.patient_register') }}"><i class="fas fa-calendar-plus"></i><div><strong>Book Appointment</strong><span>Schedule your diagnostic visit</span></div></a>
+        <a class="susi-quick-item" href="{{ url_for('doctor_search.listing') }}"><i class="fas fa-user-doctor"></i><div><strong>Find a Doctor</strong><span>Connect with referring doctors</span></div></a>
+        <a class="susi-quick-item" href="{{ url_for('auth.patient_login') }}"><i class="fas fa-file-medical"></i><div><strong>View Reports</strong><span>Access your digital records</span></div></a>
+        <a class="susi-quick-item" href="#contact"><i class="fas fa-location-dot"></i><div><strong>Contact Us</strong><span>Visit {{ branding.location }}</span></div></a>
+      </div>
+    </section>
+
+    <section id="about" class="susi-section susi-trust">
+      <div class="susi-container">
+        <div class="susi-section-header center"><div class="susi-label">The SUSI SCAN difference</div><h2>Technology. Experience. Patient care.</h2><p>{{ branding.name }} brings diagnostic services, digital workflows, and patient-focused care together in one connected experience.</p></div>
+        <div class="susi-trust-grid">
+          <article class="susi-trust-card"><i class="fas fa-microscope"></i><h3>Modern Diagnostics</h3><p>A focused environment for organised diagnostic journeys.</p></article>
+          <article class="susi-trust-card"><i class="fas fa-folder-open"></i><h3>Digital Patient Records</h3><p>Keep appointments, investigations, and reports connected.</p></article>
+          <article class="susi-trust-card"><i class="fas fa-file-signature"></i><h3>Professional Reporting</h3><p>Clear report workflows from result entry to delivery.</p></article>
+          <article class="susi-trust-card"><i class="fas fa-hand-holding-heart"></i><h3>Patient-Centric Experience</h3><p>Simple touchpoints for patients and diagnostic teams.</p></article>
         </div>
-      </li>
+      </div>
+    </section>
 
-      <!-- Patient Care -->
-      <li class="nav-item">
-        <a href="#">Patient Care <i class="fas fa-chevron-down"></i></a>
-        <div class="mega-drop" style="min-width:400px;">
-          <h5>Patient Services</h5>
-          <ul class="mega-list">
-            <li><a href="{{ url_for('auth.patient_login') }}"><i class="fas fa-file-medical"></i>View Health Records</a></li>
-            <li><a href="{{ url_for('auth.patient_login') }}"><i class="fas fa-flask"></i>Lab Reports</a></li>
-            <li><a href="{{ url_for('auth.patient_login') }}"><i class="fas fa-prescription"></i>My Prescriptions</a></li>
-            <li><a href="{{ url_for('auth.patient_register') }}"><i class="fas fa-calendar-check"></i>Book Appointment</a></li>
-            <li><a href="{{ url_for('auth.patient_login') }}"><i class="fas fa-apple-alt"></i>Diet & Nutrition Plan</a></li>
-          </ul>
-          <p class="mega-desc"><i class="fas fa-info-circle me-1"></i>Login to your patient portal to access all health records, prescriptions, and AI-powered health insights.</p>
+    <section id="services" class="susi-section susi-services">
+      <div class="susi-container"><div class="susi-section-header"><div class="susi-label">What we support</div><h2>Diagnostic services</h2><p>Comprehensive diagnostic support with a streamlined patient experience.</p></div>
+        <div class="susi-service-grid">
+          <article class="susi-service-card"><div class="susi-service-icon"><i class="fas fa-x-ray"></i></div><h3>Imaging Services</h3><p>Organised imaging appointments, scan queues, and report workflows.</p><a class="susi-link" href="{{ url_for('auth.patient_register') }}">Book an appointment <i class="fas fa-arrow-right"></i></a></article>
+          <article class="susi-service-card"><div class="susi-service-icon"><i class="fas fa-flask"></i></div><h3>Laboratory</h3><p>Orders, sample collection, result entry, verification, and report generation.</p><a class="susi-link" href="{{ url_for('auth.patient_register') }}">Start your visit <i class="fas fa-arrow-right"></i></a></article>
+          <article class="susi-service-card"><div class="susi-service-icon"><i class="fas fa-heart-pulse"></i></div><h3>Health Checkups</h3><p>Screening journeys with an organised record of investigations and results.</p><a class="susi-link" href="{{ url_for('auth.patient_register') }}">Plan a checkup <i class="fas fa-arrow-right"></i></a></article>
+          <article class="susi-service-card"><div class="susi-service-icon"><i class="fas fa-wave-square"></i></div><h3>ECG Support</h3><p>Diagnostic support workflows that keep results connected to the patient profile.</p><a class="susi-link" href="{{ url_for('auth.patient_register') }}">Learn more <i class="fas fa-arrow-right"></i></a></article>
+          <article class="susi-service-card"><div class="susi-service-icon"><i class="fas fa-file-medical"></i></div><h3>Digital Reports</h3><p>Access verified reports through a clean digital experience.</p><a class="susi-link" href="{{ url_for('auth.patient_login') }}">View reports <i class="fas fa-arrow-right"></i></a></article>
+          <article class="susi-service-card"><div class="susi-service-icon"><i class="fas fa-receipt"></i></div><h3>Billing & Receipts</h3><p>Clear invoices, payment tracking, and visit completion in one place.</p><a class="susi-link" href="{{ url_for('auth.patient_login') }}">Access portal <i class="fas fa-arrow-right"></i></a></article>
         </div>
-      </li>
+      </div>
+    </section>
 
-      <!-- About -->
-      <li class="nav-item">
-        <a href="#">About <i class="fas fa-chevron-down"></i></a>
-        <div class="mega-drop" style="min-width:480px;">
-          <div class="mega-cols">
-            <div>
-              <h5>About CarePoint</h5>
-              <p class="mega-desc" style="margin-top:0;">CarePoint Hospital, located in Ashok Nagar, Tirupattur (near Housing Board area), is a community healthcare centre providing quality medical care for local residents and surrounding villages.</p>
-              <p class="mega-desc">We combine compassionate care with modern AI-powered diagnostics to deliver accurate and affordable healthcare for all ages.</p>
-            </div>
-            <div>
-              <h5>Quick Info</h5>
-              <ul class="mega-list">
-                <li><a href="#info"><i class="fas fa-map-marker-alt"></i>Ashok Nagar, Tirupattur</a></li>
-                <li><a href="#info"><i class="fas fa-clock"></i>Mon–Thu, Sat: 9 AM – 1:30 PM</a></li>
-                <li><a href="#info"><i class="fas fa-clock"></i>Sunday: 10 AM – 2 PM</a></li>
-                <li><a href="#info"><i class="fas fa-times-circle"></i>Friday: Closed</a></li>
-                <li><a href="tel:+919443966329"><i class="fas fa-phone-alt"></i>+91 94439 66329</a></li>
-              </ul>
-            </div>
-          </div>
+    <section class="susi-section susi-workflow">
+      <div class="susi-container"><div class="susi-section-header center"><div class="susi-label">A simpler visit</div><h2>Your visit, simplified.</h2><p>Every step is designed to keep the patient journey clear.</p></div>
+        <div class="susi-steps">
+          <article class="susi-step"><div class="susi-step-number">01</div><h3>Register</h3><p>Create or find your patient profile.</p></article>
+          <article class="susi-step"><div class="susi-step-number">02</div><h3>Choose your investigation</h3><p>Select the required diagnostic service.</p></article>
+          <article class="susi-step"><div class="susi-step-number">03</div><h3>Complete your test</h3><p>Our team guides you through the process.</p></article>
+          <article class="susi-step"><div class="susi-step-number">04</div><h3>Receive your report</h3><p>Access your report digitally when ready.</p></article>
         </div>
-      </li>
+      </div>
+    </section>
 
-      <!-- Contact -->
-      <li class="nav-item">
-        <a href="#">Contact <i class="fas fa-chevron-down"></i></a>
-        <div class="mega-drop" style="min-width:360px;">
-          <h5>Get in Touch</h5>
-          <ul class="mega-list">
-            <li><a href="tel:+919443966329"><i class="fas fa-phone-alt"></i>+91 94439 66329</a></li>
-            <li><a href="mailto:info@carepointhosp.com"><i class="fas fa-envelope"></i>info@carepointhosp.com</a></li>
-            <li><a href="#info"><i class="fas fa-map-marker-alt"></i>Ashok Nagar, Tirupattur, Tamil Nadu</a></li>
-          </ul>
-          <p class="mega-desc" style="margin-top:14px;"><strong>Hours:</strong> Mon–Thu, Sat: 9:00 AM – 1:30 PM | Sun: 10:00 AM – 2:00 PM | Fri: Closed</p>
-        </div>
-      </li>
-    </ul>
+    <section class="susi-section susi-digital">
+      <div class="susi-container susi-digital-grid"><div class="susi-report-window"><video autoplay muted loop playsinline preload="metadata" aria-label="SUSI SCAN report workflow"><source src="{{ url_for('static', filename='susi-scan-hero-2.mp4') }}" type="video/mp4"></video><div class="susi-report-sheet"><strong>DIAGNOSTIC REPORT</strong><div class="susi-report-line"></div><div class="susi-report-line short"></div><div class="susi-report-line"></div><div class="susi-report-line short"></div></div></div>
+        <div><div class="susi-label">Digital healthcare experience</div><h2>Your diagnostic journey, connected.</h2><p class="susi-section-header p">Appointments, investigations, reports, and billing can be organised through one secure digital experience.</p><ul class="susi-feature-list"><li>Digital patient profile</li><li>Appointment management</li><li>Investigation history</li><li>Digital reports</li><li>Billing information</li><li>Notifications</li></ul><a class="susi-button" href="{{ url_for('auth.patient_login') }}">Explore Digital Services <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+    </section>
 
-    <div class="nav-right">
-      <a href="{{ url_for('auth.patient_login') }}" class="btn-login">Patient Login</a>
-      <a href="{{ url_for('auth.patient_register') }}" class="btn-appt"><i class="fas fa-calendar-check"></i> Book Appointment</a>
-      <button class="btn-staff" data-bs-toggle="modal" data-bs-target="#staffModal"><i class="fas fa-lock me-1"></i>Staff</button>
-      <button class="mob-tog" onclick="let m=document.querySelector('.nav-links');m.style.display=m.style.display==='flex'?'none':'flex';m.style.flexDirection='column';m.style.position='absolute';m.style.top='68px';m.style.left='0';m.style.right='0';m.style.background='#fff';m.style.boxShadow='0 4px 12px rgba(0,0,0,.1)';m.style.zIndex='99';m.style.padding='12px';"><i class="fas fa-bars"></i></button>
-    </div>
-  </div>
+    {% if frontpage_doctors %}<section id="doctors" class="susi-section susi-history"><div class="susi-container"><div class="susi-section-header center"><div class="susi-label">Referring network</div><h2>Connected care</h2><p>Meet the doctors currently featured by {{ branding.name }}.</p></div><div class="susi-service-grid">{% for doc in frontpage_doctors[:3] %}<article class="susi-service-card">{% if doc.photo_path %}<img src="{{ url_for('static', filename=doc.photo_path) }}" alt="{{ doc.name }}" loading="lazy" style="width:58px;height:58px;border-radius:50%;object-fit:cover;margin-bottom:20px;">{% else %}<div class="susi-service-icon"><i class="fas fa-user-doctor"></i></div>{% endif %}<h3>{{ doc.name }}</h3><p>{{ doc.specialization }}{% if doc.qualification %}<br>{{ doc.qualification }}{% endif %}</p><a class="susi-link" href="{{ url_for('auth.patient_register') }}">Book an appointment <i class="fas fa-arrow-right"></i></a></article>{% endfor %}</div></div></section>{% endif %}
+
+    <section class="susi-section susi-history"><div class="susi-container susi-history-grid"><div><div class="susi-label">Patient history</div><h2>One patient. One complete history.</h2><p class="susi-section-header p">Keep previous investigations and reports organised in one place through the patient portal.</p><a class="susi-button" href="{{ url_for('auth.patient_login') }}">View Patient Portal <i class="fas fa-arrow-right"></i></a></div><div class="susi-timeline"><div class="susi-timeline-item"><time>Patient profile</time><strong>UHID and visit details</strong><span>A single starting point for each diagnostic journey.</span></div><div class="susi-timeline-item"><time>Previous visit</time><strong>Investigation history</strong><span>Review earlier reports and completed visits.</span></div><div class="susi-timeline-item"><time>Current visit</time><strong>New report ready</strong><span>Receive the latest verified result digitally.</span></div></div></div></section>
+
+    <section class="susi-section susi-referral"><div class="susi-container"><div class="susi-section-header center"><div class="susi-label" style="color:#8be3dc;">Connected care</div><h2>A smoother connection between care teams.</h2><p>From referring doctor to patient report, every handoff stays clear.</p></div><div class="susi-referral-flow"><div class="susi-flow-item"><i class="fas fa-user-doctor"></i><span>Doctor</span></div><div class="susi-flow-arrow"><i class="fas fa-arrow-right"></i></div><div class="susi-flow-item"><i class="fas fa-microscope"></i><span>Investigation</span></div><div class="susi-flow-arrow"><i class="fas fa-arrow-right"></i></div><div class="susi-flow-item"><i class="fas fa-file-medical"></i><span>Report</span></div></div></div></section>
+
+    <section id="contact" class="susi-section susi-contact"><div class="susi-container susi-contact-grid"><div><div class="susi-label">Plan your visit</div><h2>Visit {{ branding.name }}</h2><p class="susi-section-header p">We are based in {{ branding.location }}. Official contact details can be configured when confirmed.</p><div class="susi-contact-details"><div class="susi-contact-detail"><i class="fas fa-location-dot"></i><div><strong>Location</strong><span>{{ branding.address }}<br>{{ branding.location }}</span></div></div><div class="susi-contact-detail"><i class="fas fa-phone"></i><div><strong>Phone</strong><span>{{ branding.phone }}</span></div></div><div class="susi-contact-detail"><i class="fas fa-envelope"></i><div><strong>Email</strong><span>{{ branding.email }}</span></div></div><div class="susi-contact-detail"><i class="fas fa-clock"></i><div><strong>Working hours</strong><span>{{ branding.working_hours }}</span></div></div></div></div><div class="susi-map"><div><i class="fas fa-map-location-dot"></i><strong>{{ branding.location }}</strong><span>Map link available after official location verification</span></div></div></div></section>
+
+    <section class="susi-final"><div class="susi-container"><h2>Better diagnostics start with a better experience.</h2><p>Schedule your visit and experience a simpler, more connected diagnostic journey.</p><a class="susi-button susi-button-light" href="{{ url_for('auth.patient_register') }}">Book an Appointment <i class="fas fa-arrow-right"></i></a></div></section>
+  </main>
+
+  <footer class="susi-footer"><div class="susi-container"><div class="susi-footer-grid"><div><a class="susi-logo" href="#top"><span class="susi-logo-mark"><i class="fas fa-crosshairs"></i></span><span><span class="susi-logo-text">{{ branding.name }}</span><span class="susi-logo-sub">Diagnostic & Imaging Centre</span></span></a><p style="margin-top:16px;">{{ branding.tagline }}<br>{{ branding.location }}</p></div><div><h3>Explore</h3><a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#contact">Contact</a></div><div><h3>Patient</h3><a href="{{ url_for('auth.patient_register') }}">Book Appointment</a><a href="{{ url_for('auth.patient_login') }}">Patient Login</a><a href="{{ url_for('auth.patient_login') }}">Reports</a><a href="{{ url_for('auth.patient_login') }}">Appointments</a></div><div><h3>Contact</h3><span>{{ branding.phone }}</span><span>{{ branding.email }}</span><span>{{ branding.address }}</span><span>{{ branding.working_hours }}</span></div></div><div class="susi-footer-bottom"><span>&copy; 2026 {{ branding.name }}. All rights reserved.</span><span>Privacy Policy &nbsp; Terms</span></div></div></footer>
 </div>
-
-<!-- ═══ HERO ═══ -->
-<section class="hero">
-  <div class="hero-video-container">
-    <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-      <source src="{{ url_for('static', filename='arul-hospital.mp4') }}" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
-    <div class="hero-overlay"></div>
-  </div>
-  <div class="hero-content">
-    <div class="container">
-      <div class="hero-text">
-        <div class="hero-tag"><span class="dot"></span> TIRUPATTUR'S TRUSTED HEALTHCARE CENTRE</div>
-        <h1>Quality Healthcare<br>For <em>Every Family.</em></h1>
-        <p class="hero-p">ARUL Hospital provides compassionate general medical care, pediatrics, diagnostics, and AI-powered health management for the community of Tirupattur and surrounding areas.</p>
-        <div class="hero-btns">
-          <a href="{{ url_for('auth.patient_register') }}" class="btn-hero primary">Book an Appointment <i class="fas fa-arrow-right"></i></a>
-          <a href="tel:+919443966329" class="btn-hero outline"><i class="fas fa-phone-alt"></i> Call Now</a>
-          <a href="https://wa.me/{{ whatsapp_number }}?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" class="btn-hero outline" style="border-color:rgba(37,211,102,.4);color:#4ade80;"><i class="fab fa-whatsapp" style="font-size:1.1rem;"></i> WhatsApp</a>
-        </div>
-        <div class="hero-trust">
-          <div class="hero-trust-item"><i class="fas fa-check-circle"></i> 5,000+ Patients</div>
-          <div class="hero-trust-divider"></div>
-          <div class="hero-trust-item"><i class="fas fa-user-md"></i> 10+ Doctors</div>
-          <div class="hero-trust-divider"></div>
-          <div class="hero-trust-item"><i class="fas fa-shield-alt"></i> 8+ Years Trust</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Luxury divider -->
-<hr class="luxury-divider">
-
-<!-- ═══ QUICK BAR ═══ -->
-<div class="qbar" data-reveal>
-  <div class="container qbar-inner">
-    <a href="{{ url_for('auth.patient_register') }}" class="qb"><i class="fas fa-calendar-check"></i><div>Book Appointment<span>Schedule your visit</span></div></a>
-    <a href="{{ url_for('auth.patient_login') }}" class="qb"><i class="fas fa-flask"></i><div>Lab Results<span>View test reports</span></div></a>
-    <a href="{{ url_for('auth.patient_login') }}" class="qb"><i class="fas fa-file-medical"></i><div>Health Records<span>Access your history</span></div></a>
-    <a href="tel:+919443966329" class="qb"><i class="fas fa-phone-alt"></i><div>Call Hospital<span>+91 94439 66329</span></div></a>
-  </div>
-</div>
-
-<!-- ═══ TRUST STRIP ═══ -->
-<div class="trust-section">
-  <div class="trust-track">
-    <div class="trust-item"><i class="fas fa-award"></i> 8+ Years of Excellence</div>
-    <div class="trust-item"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div> Rated by Patients</div>
-    <div class="trust-item"><i class="fas fa-robot"></i> AI-Powered Diagnostics</div>
-    <div class="trust-item"><i class="fas fa-shield-alt"></i> Secure Health Records</div>
-    <div class="trust-item"><i class="fas fa-hand-holding-heart"></i> Affordable Care for All</div>
-    <div class="trust-item"><i class="fas fa-user-md"></i> Experienced Specialists</div>
-    <div class="trust-item"><i class="fas fa-pills"></i> In-house Pharmacy</div>
-    <div class="trust-item"><i class="fas fa-vial"></i> Lab & Diagnostics</div>
-    <!-- duplicate for seamless loop -->
-    <div class="trust-item"><i class="fas fa-award"></i> 8+ Years of Excellence</div>
-    <div class="trust-item"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div> Rated by Patients</div>
-    <div class="trust-item"><i class="fas fa-robot"></i> AI-Powered Diagnostics</div>
-    <div class="trust-item"><i class="fas fa-shield-alt"></i> Secure Health Records</div>
-    <div class="trust-item"><i class="fas fa-hand-holding-heart"></i> Affordable Care for All</div>
-    <div class="trust-item"><i class="fas fa-user-md"></i> Experienced Specialists</div>
-    <div class="trust-item"><i class="fas fa-pills"></i> In-house Pharmacy</div>
-    <div class="trust-item"><i class="fas fa-vial"></i> Lab & Diagnostics</div>
-  </div>
-</div>
-
-<!-- ═══ DOCTORS ═══ -->
-{% if frontpage_doctors %}
-<section style="padding:80px 0;" id="find-doctor">
-  <div class="container">
-    <div class="sec-hd" data-reveal>
-      <div class="tag">Medical Team</div>
-      <h2>Our <em>Doctors</em></h2>
-      <p>Experienced physicians dedicated to your health and well-being</p>
-    </div>
-    <div class="doc-grid">
-      {% for doc in frontpage_doctors %}
-      <div class="doc-card" data-reveal="delay-{{ loop.index0 % 4 }}">
-        <div class="doc-card-img">
-          {% if doc.photo_path %}
-          <img src="{{ url_for('static', filename=doc.photo_path) }}" alt="{{ doc.name }}">
-          {% else %}
-          <div class="ph"><i class="fas fa-user-md"></i></div>
-          {% endif %}
-        </div>
-        <div class="info">
-          <h4>{{ doc.name }}</h4>
-          <div class="spec">{{ doc.specialization }}</div>
-          {% if doc.qualification %}<div class="qual"><i class="fas fa-graduation-cap"></i> {{ doc.qualification }}</div>{% endif %}
-          {% if doc.experience_years %}<div class="experience"><i class="fas fa-award"></i> {{ doc.experience_years }}+ Years Experience</div>{% endif %}
-          <a href="{{ url_for('auth.patient_register') }}" class="doc-book-btn"><i class="fas fa-calendar-check"></i> Book Appointment</a>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<hr class="luxury-divider">
-
-<!-- ═══ SERVICES ═══ -->
-<section id="departments" style="padding:80px 0;background:#ffffff;">
-  <div class="container">
-    <div class="sec-hd" data-reveal>
-      <div class="tag">What We Offer</div>
-      <h2>Our <em>Services</em></h2>
-      <p>Complete healthcare for patients of all ages</p>
-    </div>
-    <div class="svc-grid" data-reveal>
-      <div class="svc"><div class="svc-ico" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-stethoscope"></i></div><h4>General Medicine</h4><p>Consultation, diagnosis, chronic disease management and preventive care</p></div>
-      <div class="svc"><div class="svc-ico" style="background:#fce7f3;color:#db2777;"><i class="fas fa-baby"></i></div><h4>Pediatrics</h4><p>Child healthcare, growth monitoring, and adolescent wellness</p></div>
-      <div class="svc"><div class="svc-ico" style="background:#d1fae5;color:#059669;"><i class="fas fa-heartbeat"></i></div><h4>Health Checkup</h4><p>Comprehensive screening packages for early detection</p></div>
-      <div class="svc"><div class="svc-ico" style="background:#fef3c7;color:#d97706;"><i class="fas fa-syringe"></i></div><h4>Vaccination</h4><p>All-age immunization and preventive vaccination schedules</p></div>
-      <div class="svc"><div class="svc-ico" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-procedures"></i></div><h4>Minor Procedures</h4><p>Wound care, dressing, suturing, and outpatient treatments</p></div>
-      <div class="svc"><div class="svc-ico" style="background:#ccfbf1;color:#0d9488;"><i class="fas fa-vial"></i></div><h4>Lab & Diagnostics</h4><p>AI-assisted pathology, blood work, and diagnostic imaging</p></div>
-      <div class="svc"><div class="svc-ico" style="background:#e0f2fe;color:#0284c7;"><i class="fas fa-pills"></i></div><h4>Pharmacy</h4><p>In-house medicine dispensing with prescription tracking</p></div>
-      <div class="svc"><div class="svc-ico" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-user-nurse"></i></div><h4>Nursing Care</h4><p>Professional bedside care, vitals monitoring, and patient support</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ STATS BANNER ═══ -->
-<section class="stats-section">
-  <img src="{{ url_for('static', filename='img/hospital-building.jpg') }}" alt="CarePoint Hospital" class="bg-img">
-  <div class="stats-inner">
-    <div class="container">
-      <div class="stats-grid" data-reveal>
-        <div class="stat-card"><div class="stat-num" data-count="5000">0</div><div class="stat-label">Patients Served</div></div>
-        <div class="stat-card"><div class="stat-num accent" data-count="10">0</div><div class="stat-label">Experienced Doctors</div></div>
-        <div class="stat-card"><div class="stat-num" data-count="8">0</div><div class="stat-label">Years of Trust</div></div>
-        <div class="stat-card"><div class="stat-num accent" data-count="6">0</div><div class="stat-label">Days a Week</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ WHY ARUL ═══ -->
-<section style="padding:80px 0;background:#f0f4f8;">
-  <div class="container">
-    <div class="why-row">
-      <div class="why-left" data-reveal>
-        <div class="tag">WHY CHOOSE US</div>
-        <h2>Modern Healthcare<br>for <span>Every Family</span></h2>
-        <p>ARUL combines experienced physicians with AI technology to deliver accurate, affordable, and compassionate healthcare for the Tirupattur community.</p>
-        <a href="{{ url_for('auth.patient_register') }}" class="btn-why">Book Appointment <i class="fas fa-arrow-right"></i></a>
-      </div>
-      <div class="why-cards" data-reveal="delay-1">
-        <div class="wc"><div class="bar" style="background:#2563eb;"></div><div class="ico" style="color:#2563eb;"><i class="fas fa-robot"></i></div><h4>AI Diagnostics</h4><p>Smart symptom analysis and health insights powered by artificial intelligence</p></div>
-        <div class="wc"><div class="bar" style="background:#059669;"></div><div class="ico" style="color:#059669;"><i class="fas fa-hand-holding-heart"></i></div><h4>Affordable Care</h4><p>Quality treatment at reasonable costs for every family</p></div>
-        <div class="wc"><div class="bar" style="background:#7c3aed;"></div><div class="ico" style="color:#7c3aed;"><i class="fas fa-chart-line"></i></div><h4>Digital Records</h4><p>Complete digital health records, lab reports, and prescriptions online</p></div>
-        <div class="wc"><div class="bar" style="background:#db2777;"></div><div class="ico" style="color:#db2777;"><i class="fas fa-users"></i></div><h4>Family Medicine</h4><p>From newborns to elderly — care for every member of your family</p></div>
-        <div class="wc"><div class="bar" style="background:#d97706;"></div><div class="ico" style="color:#d97706;"><i class="fas fa-shield-alt"></i></div><h4>Data Security</h4><p>Encrypted health data — only you and your doctor can access</p></div>
-        <div class="wc"><div class="bar" style="background:#dc2626;"></div><div class="ico" style="color:#dc2626;"><i class="fas fa-pills"></i></div><h4>In-house Pharmacy</h4><p>Get medicines immediately without visiting outside</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ HOSPITAL INFO ═══ -->
-<section style="padding:80px 0;background:#ffffff;" id="info">
-  <div class="container">
-    <div class="sec-hd" data-reveal>
-      <div class="tag">Plan Your Visit</div>
-      <h2>Visit <em>ARUL</em></h2>
-      <p>Here's everything you need to know</p>
-    </div>
-    <div class="info-grid" data-reveal>
-      <div class="info-card" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">
-        <h4 style="color:var(--blue);"><i class="fas fa-clock" style="color:var(--blue-l);"></i> Consultation Hours</h4>
-        <div class="content" style="color:var(--text);">
-          <div><strong>Mon – Thu, Sat:</strong> 9:00 AM – 1:30 PM</div>
-          <div><strong>Sunday:</strong> 10:00 AM – 2:00 PM</div>
-          <div><strong>Friday:</strong> <span style="color:var(--red);">Closed</span></div>
-        </div>
-      </div>
-      <div class="info-card" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">
-        <h4 style="color:#065f46;"><i class="fas fa-map-marker-alt" style="color:#059669;"></i> Location</h4>
-        <div class="content" style="color:var(--text);line-height:1.7;">
-          <strong>ARUL Hospital</strong><br>Ashok Nagar, Tirupattur<br>(Near Housing Board Area)<br>Tamil Nadu, India<br><br>
-          <a href="tel:+919443966329" style="color:#059669;font-weight:700;"><i class="fas fa-phone-alt me-1"></i> +91 94439 66329</a>
-        </div>
-      </div>
-      <div class="info-card" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);">
-        <h4 style="color:#4c1d95;"><i class="fas fa-user-md" style="color:#7c3aed;"></i> Our Approach</h4>
-        <ul style="color:var(--text);">
-          <li>Personal attention to every patient</li>
-          <li>AI-supported accurate diagnosis</li>
-          <li>Simple, effective treatment</li>
-          <li>Care for all age groups</li>
-        </ul>
-      </div>
-      <div class="info-card" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
-        <h4 style="color:#92400e;"><i class="fas fa-check-circle" style="color:#d97706;"></i> We Treat</h4>
-        <ul style="color:var(--text);">
-          <li>Fever, infections, general illness</li>
-          <li>Health checkups & screenings</li>
-          <li>Child healthcare & vaccinations</li>
-          <li>Lab tests, diagnostics, pharmacy</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ CTA BANNER ═══ -->
-<section class="cta-sec" data-reveal>
-  <img src="{{ url_for('static', filename='img/medical-team.jpg') }}" alt="CarePoint Team" class="bg-img">
-  <div class="cta-over">
-    <div>
-      <h2>Your Family's Health Partner</h2>
-      <p>Compassionate care. Accurate diagnosis. Affordable treatment.</p>
-      <a href="{{ url_for('auth.patient_register') }}" class="btn-cta">Register Now <i class="fas fa-arrow-right"></i></a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ═══ -->
-<footer class="ft" id="contact">
-  <div class="container">
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <div class="d-flex align-items-center gap-2 mb-3">
-          <div class="logo-mark" style="width:34px;height:34px;font-size:.88rem;"><i class="fas fa-heartbeat"></i></div>
-          <div class="logo-txt" style="font-size:1.1rem;color:#fff;">ARUL</div>
-        </div>
-        <p style="line-height:1.75;">Community healthcare centre in Ashok Nagar, Tirupattur providing quality medical care with AI-powered diagnostics for local residents and families.</p>
-      </div>
-      <div class="col-lg-2"><h5>Hospital</h5><a href="#departments">Services</a><a href="#info">Timings</a><a href="#info">Location</a><a href="#info">Our Team</a></div>
-      <div class="col-lg-3"><h5>Patient</h5><a href="{{ url_for('auth.patient_login') }}">Patient Login</a><a href="{{ url_for('auth.patient_register') }}">Register</a><a href="{{ url_for('auth.patient_login') }}">Lab Reports</a><a href="{{ url_for('auth.patient_login') }}">Prescriptions</a></div>
-      <div class="col-lg-3"><h5>Contact</h5><a href="tel:+919443966329"><i class="fas fa-phone-alt me-2"></i>+91 94439 66329</a><a href="mailto:info@carepointhosp.com"><i class="fas fa-envelope me-2"></i>info@carepointhosp.com</a><a href="#"><i class="fas fa-map-marker-alt me-2"></i>Ashok Nagar, Tirupattur, TN</a></div>
-    </div>
-    <div class="ft-bot">&copy; 2025 ARUL Hospital, Tirupattur. All rights reserved.</div>
-  </div>
-</footer>
-
-<!-- FLOATING APPOINTMENT WIDGET -->
-<div class="float-appt">
-  <a href="tel:+919443966329" class="float-appt-btn phone" title="Call Hospital"><i class="fas fa-phone-alt"></i></a>
-  <a href="https://wa.me/{{ whatsapp_number }}?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" class="float-appt-btn wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-  <a href="{{ url_for('auth.patient_register') }}" class="float-appt-btn appt" title="Book Appointment"><i class="fas fa-calendar-check"></i></a>
-</div>
-
-<!-- STAFF MODAL -->
-<div class="modal fade mod-staff" id="staffModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered modal-sm">
-    <div class="modal-content">
-      <div class="modal-header"><h6 class="modal-title"><i class="fas fa-lock me-2"></i>Staff Access</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-      <div class="modal-body">
-        <p class="text-muted small mb-2">Enter hospital access code</p>
-        <input type="password" class="form-control" id="sCode" placeholder="Access code" autocomplete="off">
-        <div id="sErr" class="text-danger small mt-2" style="display:none"></div>
-      </div>
-      <div class="modal-footer"><button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary btn-sm" id="sGo"><i class="fas fa-sign-in-alt me-1"></i>Enter</button></div>
-    </div>
-  </div>
-</div>
-
 <script>
-/* ── Navbar scroll ── */
-!function(){
-  var nav=document.getElementById('mainNav');
-  if(!nav)return;
-  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>40);});
-}();
-
-/* ── Scroll reveal ── */
-!function(){
-  var obs=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
-  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('[data-reveal]').forEach(function(el){obs.observe(el);});
-}();
-
-/* ── Animated counters ── */
-!function(){
-  var done=false;
-  var obs=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting&&!done){
-        done=true;
-        document.querySelectorAll('.stat-num[data-count]').forEach(function(el){
-          var target=parseInt(el.getAttribute('data-count'));
-          var isAccent=el.classList.contains('accent');
-          var suffix=target>=1000?'+':'+';
-          var duration=1600;
-          var start=performance.now();
-          function step(now){
-            var p=Math.min((now-start)/duration,1);
-            p=1-Math.pow(1-p,3);// ease-out cubic
-            var v=Math.floor(p*target);
-            el.textContent=(target>=1000?v.toLocaleString():v)+suffix;
-            if(p<1)requestAnimationFrame(step);
-          }
-          requestAnimationFrame(step);
-        });
-      }
+(function () {
+  document.querySelectorAll('.susi-page video').forEach(function (video) {
+    video.playbackRate = 0.5;
+    video.addEventListener('loadedmetadata', function () { video.playbackRate = 0.5; });
+  });
+  var toggle = document.querySelector('.susi-menu-toggle');
+  var menu = document.querySelector('.susi-mobile-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
     });
-  },{threshold:.3});
-  var s=document.querySelector('.stats-section');
-  if(s)obs.observe(s);
-}();
-
-/* ── Staff modal ── */
-!function(){
-  var C='9443966329',b=document.getElementById('sGo'),i=document.getElementById('sCode'),e=document.getElementById('sErr');
-  function go(){if(i.value.trim()===C){e.style.display='none';location.href='{{ url_for("auth.choose_login") }}';}else{e.textContent='Invalid code.';e.style.display='block';i.value='';i.focus();}}
-  b&&b.addEventListener('click',go);i&&i.addEventListener('keydown',function(ev){if(ev.key==='Enter')go();});
-}();
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+}());
 </script>
 {% endblock %}

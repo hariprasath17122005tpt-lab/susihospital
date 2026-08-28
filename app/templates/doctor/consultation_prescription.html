@@ -248,7 +248,7 @@
             <div class="doc-reg">Reg. No: {{ doctor_record.license_number or 'N/A' }}</div>
         </div>
         <div class="hosp-block">
-            <div class="hosp-name">{{ doctor_record.hospital.name if doctor_record and doctor_record.hospital else 'CarePoint Hospital' }}</div>
+            <div class="hosp-name">{{ doctor_record.hospital.name if doctor_record and doctor_record.hospital else 'SUSI SCAN Hospital' }}</div>
             <div class="hosp-tag">Healthcare Excellence</div>
             <div class="hosp-addr">
                 {% if doctor_record.clinic_address %}{{ doctor_record.clinic_address }}
@@ -446,7 +446,7 @@
 
     <!-- ════ BOTTOM BAR ════ -->
     <div class="bottom-bar">
-        <strong>{{ doctor_record.hospital.name if doctor_record and doctor_record.hospital else 'CarePoint Hospital' }}</strong><br>
+        <strong>{{ doctor_record.hospital.name if doctor_record and doctor_record.hospital else 'SUSI SCAN Hospital' }}</strong><br>
         {% if doctor_record.clinic_address %}{{ doctor_record.clinic_address }}{% elif doctor_record.hospital and doctor_record.hospital.address %}{{ doctor_record.hospital.address }}{% else %}123 Health Avenue, Medical District{% endif %}<br>
         {% if doctor_record.phone %}Tel: {{ doctor_record.phone }}{% endif %}
         {% if doctor_record.hospital and doctor_record.hospital.contact_email %} | {{ doctor_record.hospital.contact_email }}{% endif %}

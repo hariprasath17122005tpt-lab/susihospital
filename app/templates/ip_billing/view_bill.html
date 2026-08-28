@@ -47,7 +47,7 @@
     <div class="hdr">
         <div>
             <h1>HOSPITAL BILL</h1>
-            <div class="sub">{{ bill.patient.hospital.name if bill.patient and bill.patient.hospital else 'CarePoint Hospital' }}</div>
+            <div class="sub">{{ bill.patient.hospital.name if bill.patient and bill.patient.hospital else 'SUSI SCAN Hospital' }}</div>
         </div>
         <div class="hdr-right">
             <div>Bill No: <strong>{{ bill.bill_number or ('#' ~ bill.id) }}</strong></div>
@@ -110,7 +110,7 @@
         <div>Generated: {{ bill.created_at.strftime('%Y-%m-%d %I:%M %p') if bill.created_at else '' }}{% if bill.paid_at %} | Paid: {{ bill.paid_at.strftime('%Y-%m-%d %I:%M %p') }}{% endif %}</div>
         <div>Authorized Signature</div>
     </div>
-    <div class="bottom-bar">CarePoint Hospital &mdash; This is a computer-generated bill</div>
+    <div class="bottom-bar">SUSI SCAN Hospital &mdash; This is a computer-generated bill</div>
 </div>
 
 <script>

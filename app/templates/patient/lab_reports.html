@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Lab Reports - CarePoint AI{% endblock %}
+{% block title %}Lab Reports - SUSI SCAN AI{% endblock %}
 
 {% set topbar_title = 'Lab Reports' %}
 {% set breadcrumb_current = 'My Lab Reports' %}
@@ -833,7 +833,7 @@ function sendWhatsApp(button) {
         }
         
         // Create message
-        const message = `Hello, your lab report ${reportId} is ready. Please check your CarePoint account.`;
+        const message = `Hello, your lab report ${reportId} is ready. Please check your SUSI SCAN account.`;
         
         // Detect device
         const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
@@ -901,7 +901,7 @@ function createReportMessage(reportId, reportType) {
            `Your lab report is ready!\n\n` +
            `Report ID: ${reportId}\n` +
            `Date: ${currentDate}\n\n` +
-           `Please check your CarePoint patient portal to view your report.`;
+           `Please check your SUSI SCAN patient portal to view your report.`;
 }
 </script>
 

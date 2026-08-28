@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visit Details — {{ patient.name if patient else 'Patient' }} | CarePoint</title>
+    <title>Visit Details — {{ patient.name if patient else 'Patient' }} | SUSI SCAN</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -167,7 +167,7 @@
 
 <!-- Print-only header -->
 <div class="print-header">
-    <h1><i class="fas fa-hospital"></i> CarePoint Hospital</h1>
+    <h1><i class="fas fa-hospital"></i> SUSI SCAN Hospital</h1>
     <div class="print-meta">
         Patient: <strong>{{ patient.name }}</strong> | UHID: <strong>{{ patient.uhid }}</strong> |
         Visit: <strong>{{ visit.visit_type }}</strong> |
@@ -182,7 +182,7 @@
 
 <!-- Screen header -->
 <div class="qr-header no-print">
-    <div class="hospital-name"><i class="fas fa-hospital me-1"></i> CarePoint Hospital</div>
+    <div class="hospital-name"><i class="fas fa-hospital me-1"></i> SUSI SCAN Hospital</div>
     <h1>Patient Visit Details</h1>
     <div class="subtitle">
         <span class="visit-badge {{ 'badge-op' if visit.visit_type == 'OP' else 'badge-ip' if visit.visit_type == 'IP' else 'badge-lab' }}">
@@ -511,7 +511,7 @@
 
     <!-- Footer -->
     <div style="text-align:center; padding:20px 0; color:#94a3b8; font-size:0.78rem;">
-        <i class="fas fa-shield-alt"></i> This page was generated securely by CarePoint Hospital Management System.<br>
+        <i class="fas fa-shield-alt"></i> This page was generated securely by SUSI SCAN Hospital Management System.<br>
         Visit ID: {{ visit.id }} | QR Token: {{ visit.qr_token }}
     </div>
 </div>

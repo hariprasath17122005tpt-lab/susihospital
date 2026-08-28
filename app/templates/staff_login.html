@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Staff Portal — CarePoint</title>
+    <title>Staff Portal — SUSI SCAN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/susi-system.css') }}">
 
     <!-- Restore saved theme -->
     <script>
@@ -17,10 +18,8 @@
         })();
     </script>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/all.min.css') }}">
     <style>
         :root {
             --bg: #020818;
@@ -637,6 +636,15 @@
         [data-theme="light"] input::placeholder { color: #94a3b8 !important; }
         [data-theme="light"] .staff-header h1, [data-theme="light"] h1, [data-theme="light"] h2, [data-theme="light"] h3 { color: #0f172a !important; }
         [data-theme="light"] p, [data-theme="light"] label, [data-theme="light"] .text-muted { color: #475569 !important; }
+        /* Keep the standalone staff portal aligned with the product system. */
+        body { font-family: 'Inter', sans-serif !important; background: var(--background) !important; color: var(--text-primary) !important; }
+        .staff-shell { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: 0 18px 48px rgba(16,54,76,.1); }
+        .staff-header { border-color: var(--border); }
+        .staff-header h1, .staff-header h2, .staff-header h3 { color: var(--primary) !important; }
+        .staff-header .brand-icon { border-color: #b9d8d5; background: var(--primary-light); color: var(--secondary); }
+        .role-card, .login-card, .staff-role-card { border-color: var(--border) !important; border-radius: 10px !important; background: var(--surface) !important; }
+        input, select { min-height: 44px !important; border-radius: 8px !important; border-color: var(--border) !important; }
+        button, .btn { min-height: 44px; border-radius: 8px !important; }
     </style>
 </head>
 

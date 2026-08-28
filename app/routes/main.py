@@ -190,7 +190,7 @@ def _render_pdf_file(report, pdf_path, rows):
     pdf.add_page()
 
     pdf.set_font('Arial', 'B', 16)
-    pdf.cell(0, 10, 'CarePoint Health - Lab Report', ln=True, align='C')
+    pdf.cell(0, 10, f"{current_app.config.get('SUSI_SCAN_NAME', 'SUSI SCAN')} - Lab Report", ln=True, align='C')
     pdf.ln(4)
 
     patient_name = report.patient.full_name if report.patient else '-'
@@ -235,7 +235,7 @@ def _render_png_file(report, png_path, rows):
     y = 50
     line_h = 24
 
-    draw.text((x, y), 'CarePoint Health - Lab Report', fill='black', font=title_font)
+    draw.text((x, y), f"{current_app.config.get('SUSI_SCAN_NAME', 'SUSI SCAN')} - Lab Report", fill='black', font=title_font)
     y += line_h * 2
 
     patient_name = report.patient.full_name if report.patient else '-'

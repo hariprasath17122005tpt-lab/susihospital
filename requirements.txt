@@ -4,6 +4,7 @@ Flask-Login==0.6.2
 Flask-Migrate==4.0.5
 python-dotenv==1.0.0
 mysql-connector-python==8.0.33
+PyMySQL==1.1.2
 SQLAlchemy==2.0.0
 Werkzeug==2.3.0
 WTForms==3.0.1

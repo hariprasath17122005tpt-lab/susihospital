@@ -1,4 +1,4 @@
-<!-- CarePoint — Unified Sidebar Component -->
+<!-- SUSI SCAN — Unified Sidebar Component -->
 <!-- Data-driven: receives sidebar_nav from context processor -->
 <aside class="app-sidebar" id="appSidebar" role="navigation" aria-label="Main navigation">
     <!-- Collapse Toggle -->
@@ -8,11 +8,11 @@
     </button>
 
     <!-- Brand -->
-    <a href="{{ sidebar_config.home_url }}" class="sidebar-brand" aria-label="CarePoint Home">
+    <a href="{{ sidebar_config.home_url }}" class="sidebar-brand" aria-label="{{ branding.name }} home">
         <div class="sidebar-brand-icon" {% if sidebar_config.brand_gradient %}style="background: {{ sidebar_config.brand_gradient }};"{% endif %}>
             <i class="fas {{ sidebar_config.brand_icon | default('fa-heartbeat') }}"></i>
         </div>
-        <div class="sidebar-brand-text">Care<span>Point</span></div>
+        <div class="sidebar-brand-text">SUSI <span>SCAN</span></div>
     </a>
 
     <!-- Navigation -->

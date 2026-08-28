@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Features — CarePoint AI{% endblock %}
+{% block title %}Features — SUSI SCAN AI{% endblock %}
 
 {% block extra_css %}
 <link
@@ -268,6 +268,14 @@
         opacity: 1;
         transform: translateY(0);
     }
+
+    /* Shared SUSI SCAN public-page language. */
+    body.public-page { background: var(--background) !important; color: var(--text-primary) !important; font-family: 'Inter', sans-serif !important; }
+    .feat-bg-glow { display: none; }
+    .feat-title, .section-label { color: var(--primary) !important; font-family: 'Inter', sans-serif !important; }
+    .feat-sub, .f-card p { color: var(--text-secondary) !important; }
+    .f-card { border: 1px solid var(--border) !important; border-radius: 12px !important; background: var(--surface) !important; box-shadow: var(--shadow-sm) !important; }
+    .f-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md) !important; }
 </style>
 {% endblock %}
 

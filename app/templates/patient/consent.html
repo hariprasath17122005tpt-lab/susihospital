@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Consent Forms — CarePoint{% endblock %}
+{% block title %}Consent Forms — SUSI SCAN{% endblock %}
 
 {% block content %}
 <style>
@@ -145,7 +145,7 @@
             
             <div class="consent-text" id="consentTextBox">
                 <strong>General Treatment Consent</strong><br><br>
-                I, the undersigned, hereby authorize the doctors and staff at CarePoint Hospital to perform medical treatments, examinations, and procedures as deemed necessary. I understand that medical practice is not an exact science and no guarantees have been made to me regarding the results of treatments or examinations.<br><br>
+                I, the undersigned, hereby authorize the doctors and staff at SUSI SCAN Hospital to perform medical treatments, examinations, and procedures as deemed necessary. I understand that medical practice is not an exact science and no guarantees have been made to me regarding the results of treatments or examinations.<br><br>
                 By signing below, I acknowledge that I am voluntarily agreeing to receive medical care and giving consent to the hospital staff.
             </div>
             <input type="hidden" name="consent_text" id="hidden_consent_text" value="">
@@ -185,9 +185,9 @@
 <script>
     // Consent text database
     const textDB = {
-        "General Treatment Consent": "I, the undersigned, hereby authorize the doctors and staff at CarePoint Hospital to perform medical treatments, examinations, and procedures as deemed necessary. I understand that medical practice is not an exact science and no guarantees have been made to me regarding the results of treatments or examinations. By signing below, I acknowledge that I am voluntarily agreeing to receive medical care.",
-        "HIPAA Privacy Notice": "I acknowledge that I have received the CarePoint HIPAA Privacy Notice. I understand that my medical records, lab reports, and demographic data may be used and disclosed to carry out treatment, payment, and healthcare operations. CarePoint is authorized to securely share my digital records strictly within authorized medical personnel parameters.",
-        "Telemedicine Agreement": "I understand that telemedicine involves the use of electronic communications to enable health care providers at different locations to share individual patient medical information for the purpose of improving patient care. I give my consent to CarePoint to record, transmit, and store my video/audio data solely for clinical and legal compliance purposes."
+        "General Treatment Consent": "I, the undersigned, hereby authorize the doctors and staff at SUSI SCAN Hospital to perform medical treatments, examinations, and procedures as deemed necessary. I understand that medical practice is not an exact science and no guarantees have been made to me regarding the results of treatments or examinations. By signing below, I acknowledge that I am voluntarily agreeing to receive medical care.",
+        "HIPAA Privacy Notice": "I acknowledge that I have received the SUSI SCAN HIPAA Privacy Notice. I understand that my medical records, lab reports, and demographic data may be used and disclosed to carry out treatment, payment, and healthcare operations. SUSI SCAN is authorized to securely share my digital records strictly within authorized medical personnel parameters.",
+        "Telemedicine Agreement": "I understand that telemedicine involves the use of electronic communications to enable health care providers at different locations to share individual patient medical information for the purpose of improving patient care. I give my consent to SUSI SCAN to record, transmit, and store my video/audio data solely for clinical and legal compliance purposes."
     };
 
     function updateConsentText() {

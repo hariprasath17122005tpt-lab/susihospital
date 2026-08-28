@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}View Prescription — CarePoint{% endblock %}
+{% block title %}View Prescription — SUSI SCAN{% endblock %}
 
 {% block content %}
 <style>
@@ -250,7 +250,7 @@
     <!-- PRESCRIPTION SHEET UI -->
     <div class="rx-sheet" id="prescriptionSheet">
         <div class="rx-header">
-            <div class="hospital-title">CarePoint Hospital</div>
+            <div class="hospital-title">SUSI SCAN Hospital</div>
             <div class="doctor-title">Dr. {{ prescription.doctor.first_name }} {{ prescription.doctor.last_name }} <span
                     style="font-size:0.9rem; color:#64748b; font-weight:normal;">{{ prescription.doctor.specialization
                     }}</span></div>
@@ -378,7 +378,7 @@
                 try {
                     await navigator.share({
                         title: 'My Medical Prescription',
-                        text: 'Here is my latest prescription from CarePoint Hospital.',
+                        text: 'Here is my latest prescription from SUSI SCAN Hospital.',
                         files: [file]
                     });
                     return; // Success
@@ -390,7 +390,7 @@
 
         // Fallback for desktop / unsupported browsers: 
         // Just send the text formatted beautifully
-        let textParams = "*CarePoint Hospital Prescription*\n";
+        let textParams = "*SUSI SCAN Hospital Prescription*\n";
         textParams += "Rx #: {{ prescription.id }}\n";
         textParams += "Doctor: Dr. {{ prescription.doctor.last_name }}\n";
         textParams += "Date: {{ prescription.prescribed_at.strftime('%m/%d/%Y') }}\n\n";

@@ -1,12 +1,9 @@
 {
   "buildCommand": "pip install -r requirements.txt",
-  "outputDirectory": ".",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api/index.py"
-    }
-  ],
+  "rewrites": [{
+    "source": "/(.*)",
+    "destination": "/api/index.py"
+  }],
   "env": {
     "FLASK_ENV": "production",
     "PYTHONUNBUFFERED": "1"
