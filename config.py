@@ -104,8 +104,11 @@ class ProductionConfig(Config):
     # Validate that every required AWS / DB credential is present at startup
     @classmethod
     def validate(cls):
-        required = ['SECRET_KEY', 'DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME']
+        required = ['SECRET_KEY']
         missing = [k for k in required if not os.getenv(k)]
+        if not os.getenv('DATABASE_URL'):
+            missing.extend(k for k in ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME']
+                           if not os.getenv(k))
         if missing:
             raise RuntimeError(
                 f"[PRODUCTION CONFIG] Missing required environment variables: "

@@ -1092,7 +1092,7 @@ def create_app(config_name='development'):
     app.config['PERMANENT_SESSION_LIFETIME'] = 86400  # fallback if made permanent
     app.config['SESSION_COOKIE_HTTPONLY'] = True
     app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
-    app.config['SESSION_COOKIE_SECURE'] = False  # localhost; set True in ProductionConfig for HTTPS
+    app.config['SESSION_COOKIE_SECURE'] = app.config.get('SESSION_COOKIE_SECURE', False)
 
     # ── Production safety gate ────────────────────────────────────────────────
     # Validate all required RDS credentials exist BEFORE anything else starts.
